@@ -14,8 +14,9 @@ import org.springframework.web.bind.annotation.*;
 @Controller
 public class AccountController {
 
+    private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(AccountController.class);
     private final AccountRepository accountRepository;
-    private final ReservationRepository reservationRepository;
+   private final ReservationRepository reservationRepository;
     private final ReservationManagerService reservationManagerService;
 
     public AccountController(AccountRepository accountRepository, ReservationRepository reservationRepository, ReservationManagerService reservationManagerService) {
@@ -41,6 +42,7 @@ public class AccountController {
     @PostMapping("/accounts/save")
     public String saveAccount(@Valid @ModelAttribute Account account, BindingResult bindingResult) {
 
+        try {
         if (accountRepository.existsById(account.getAccountNumber())) {
 
             if (bindingResult.hasErrors()) {
@@ -58,6 +60,12 @@ public class AccountController {
             accountNumber = 'A' + account.getAccountNumber().substring(1);
             account.setAccountNumber(accountNumber);
             reservationManagerService.addAccount(account);
+        }
+        } catch (Exception e) {
+            String error = "saveAccount Error: ";
+            System.out.println(error + e.getMessage());
+            logger.error(error, e);
+            System.out.println();
         }
         return "redirect:/accounts";
     }

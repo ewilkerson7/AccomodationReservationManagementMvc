@@ -26,6 +26,10 @@ public class CabinReservation extends Reservation {
         this.loft = loft;
     }
 
+    public CabinReservation(){
+
+    }
+
     @Override
     public String toString() {
         return super.toString();

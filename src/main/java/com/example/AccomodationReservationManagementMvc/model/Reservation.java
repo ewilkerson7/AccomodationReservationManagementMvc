@@ -1,4 +1,5 @@
 package com.example.AccomodationReservationManagementMvc.model;
+import io.micrometer.common.util.StringUtils;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -35,6 +36,10 @@ public abstract class Reservation {
     }
 
     public void setReservationNumber(String reservationNumber) {
+
+        if (StringUtils.isBlank(reservationNumber))
+            throw new IllegalArgumentException("reservationNumber cannot be null, empty or only have white space.");
+
         this.reservationNumber = reservationNumber;
     }
 
@@ -75,6 +80,14 @@ public abstract class Reservation {
     }
 
     public void setStartDate(LocalDate startDate) {
+
+        if (startDate == null )
+            throw new IllegalArgumentException("startDate cannot be null LocalDate");
+
+        //TODO: do not allow past dates
+        if(startDate.isBefore(LocalDate.now()))
+            throw new IllegalArgumentException("startDate do not allow past dates");
+
         this.startDate = startDate;
     }
 
@@ -83,7 +96,13 @@ public abstract class Reservation {
     }
 
     public void setNumberOfNights(int numberOfNights) {
-        this.numberOfNights = numberOfNights;
+
+        if (numberOfNights > 0) {
+            this.numberOfNights = numberOfNights;
+        } else {
+            System.out.println("numberOfNights capacity must be positive.");
+        }
+
     }
 
     public int getNumberOfBeds() {
@@ -132,6 +151,10 @@ public abstract class Reservation {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Reservation(){
+
     }
 
     @Override

@@ -38,6 +38,10 @@ public class Account {
     }
 
     public void setAccountNumber(String accountNumber) {
+
+        if (accountNumber.isBlank())
+            throw new IllegalArgumentException("accountNumber cannot be null, empty or only have white space.");
+
         this.accountNumber = accountNumber;
     }
 

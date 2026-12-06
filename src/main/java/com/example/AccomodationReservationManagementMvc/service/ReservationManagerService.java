@@ -1,4 +1,5 @@
 package com.example.AccomodationReservationManagementMvc.service;
+
 import com.example.AccomodationReservationManagementMvc.exception.*;
 import com.example.AccomodationReservationManagementMvc.model.*;
 import com.example.AccomodationReservationManagementMvc.repository.*;
@@ -8,6 +9,7 @@ import java.time.LocalDate;
 @Service
 public class ReservationManagerService {
 
+    private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(ReservationManagerService.class);
     private final AccountRepository accountRepo;
     private final ReservationRepository reservationRepo;
 
@@ -18,42 +20,92 @@ public class ReservationManagerService {
 
     // --- ACCOUNT CRUD ---
     public Account addAccount(Account account) {
+
         if (accountRepo.existsById(account.getAccountNumber())) {
-            throw new DuplicateObjectException("Account already exists on add action with the same account number: " + account.getAccountNumber());
+            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+                    "Account already exists on add action with the same account number: " + account.getAccountNumber()
+            );
+            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
+            throw duplicateObjectException;
         }
-        return accountRepo.save(account);
+
+        try {
+            return accountRepo.save(account);
+        } catch (Exception e) {
+            String error = "addAccount Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
     }
 
     public Account updateAccount(Account account) {
         if (!accountRepo.existsById(account.getAccountNumber())) {
-            throw new IllegalArgumentException("Account not found for update.");
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "Account not found for update."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
         }
-        return accountRepo.save(account);
+        try {
+            return accountRepo.save(account);
+        } catch (Exception e) {
+            String error = "updateAccount Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
     }
 
-    public void deleteAccount(String accountNumber) {
-        accountRepo.deleteById(accountNumber);
+    public void deleteAccount(String accountNumber){
+        try {
+            accountRepo.deleteById(accountNumber);
+        } catch (Exception e) {
+            String error = "deleteAccount Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
+
     }
 
     // --- RESERVATION CRUD ---
     public Reservation addDraftReservation(String accountNumber, Reservation reservation) {
         if (reservationRepo.existsById(reservation.getReservationNumber())) {
-            throw new DuplicateObjectException("Reservation object already exists with the same reservation number: " + reservation.getReservationNumber());
-        }
-        Account account = accountRepo.findById(accountNumber)
-                .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+                    "Reservation object already exists with the same reservation number: " + reservation.getReservationNumber()
+            );
+            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
+            throw duplicateObjectException;
 
-        reservation.setAccount(account);
-        reservation.setStatus("DRAFT");
-        return reservationRepo.save(reservation);
+        }
+
+        try {
+
+            Account account = accountRepo.findById(accountNumber)
+                    .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+
+            reservation.setAccount(account);
+            reservation.setStatus("DRAFT");
+            return reservationRepo.save(reservation);
+        } catch (Exception e) {
+            String error = "addDraftReservation Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
+
     }
 
     public Reservation updateReservation(Reservation reservation) {
         if (!reservationRepo.existsById(reservation.getReservationNumber())) {
-            throw new IllegalArgumentException("Reservation not found for update.");
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "Reservation not found for update."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+
         }
 
-        String currentStatus = reservationRepo.findStatusByReservationNumber(reservation.getReservationNumber());
+        try {
+
+            String currentStatus = reservationRepo.findStatusByReservationNumber(reservation.getReservationNumber());
 
         if ("COMPLETED".equals(currentStatus) || "CANCELLED".equals(currentStatus)) {
             throw new IllegalOperationException("Cannot modify a reservation that is already " + currentStatus);
@@ -73,13 +125,29 @@ public class ReservationManagerService {
         }
 
         return reservationRepo.save(reservation);
+
+        } catch (Exception e) {
+            String error = "updateReservation Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
     }
 
     public void deleteReservation(String reservationNumber) {
-        reservationRepo.deleteById(reservationNumber);
+       try {
+            reservationRepo.deleteById(reservationNumber);
+        } catch (Exception e) {
+            String error = "deleteReservation Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
+        }
+
     }
+
     public double calculatePricePerNight(Reservation res) {
-        double price = 120.0; // Basic price is $120[cite: 2]
+        try {
+
+            double price = 120.0; // Basic price is $120[cite: 2]
 
         if (res.getLodgingSizeSqFt() > 900) {
             price += 15.0; // Additional fee of $15 if the lodging size is greater than 900 square feet[cite: 2]
@@ -98,35 +166,13 @@ public class ReservationManagerService {
         }
 
         return price;
-    }
 
-    public Reservation completeReservation(String reservationNumber) {
-        Reservation res = reservationRepo.findById(reservationNumber)
-                .orElseThrow(() -> new IllegalArgumentException("Reservation not found"));
-
-        if ("COMPLETED".equals(res.getStatus()) || "CANCELLED".equals(res.getStatus())) {
-            throw new IllegalOperationException("Attempted to complete, but status is " + res.getStatus() + " for reservation: " + reservationNumber); //[cite: 2]
+        } catch (Exception e) {
+            String error = "calculatePricePerNight Error: " + e.getMessage();
+            logger.error(error, e);
+            throw e;
         }
 
-        double perNight = calculatePricePerNight(res);
-        res.setReservationPrice(perNight * res.getNumberOfNights()); // Price of the reservation is not set until the reservation is completed[cite: 2]
-        res.setStatus("COMPLETED");
-        return reservationRepo.save(res);
-    }
-
-    public Reservation cancelReservation(String reservationNumber) {
-        Reservation res = reservationRepo.findById(reservationNumber)
-                .orElseThrow(() -> new IllegalArgumentException("Reservation not found"));
-
-        if ("COMPLETED".equals(res.getStatus())) {
-            throw new IllegalOperationException("Completed reservation cannot be ever cancelled: " + reservationNumber); //[cite: 2]
-        }
-        if (res.getStartDate().isBefore(LocalDate.now()) || res.getStartDate().isEqual(LocalDate.now())) {
-            throw new IllegalOperationException("Can only be cancelled if the start date is in the future: " + reservationNumber); //[cite: 2]
-        }
-
-        res.setStatus("CANCELLED");
-        return reservationRepo.save(res);
     }
 
     //throwingAddressBooks: / by zero
@@ -134,8 +180,15 @@ public class ReservationManagerService {
         int x = 0;
         int y = 1;
 
-        if(y/x == 0)
-            throw new IllegalArgumentException();
+        if(x == 0) {
+          //  throw new IllegalArgumentException();
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "Error  / by zero"
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+        }
+
     }
 
 }

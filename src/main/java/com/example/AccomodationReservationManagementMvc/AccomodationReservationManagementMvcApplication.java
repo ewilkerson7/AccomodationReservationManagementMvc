@@ -27,47 +27,35 @@ public class AccomodationReservationManagementMvcApplication {
 
 	/*
 
-	    public static  void main(String[] args) {
-        /*
+    public static void main(String[] args)  {
+    /*
 
-         * I should be able to run all methods at once or select a single method to run by commenting out calls to the other methods.
+* I should be able to run all methods at once or select a single method to run by commenting out calls to the other methods.
 
-         * test case to test writing and loading AddressBooks files
-         *  1. set() - create AddressBooks with multiple addressBook.
-         *  2. testcase1() - get and print each AddressBook and AddressBooks price
-         *  3. testcase2() - add and check another AddressBook
-         *  4. testcase3() - save AddressBooks to file
-         *  5. testcase4() - save AddressBooks to file and then read it back into another Account object
-         *  6. testcase5() - load AddressBooks and then edit and check AddressBook
-         *  7. testcase6() - load AddressBooks and then delete and check AddressBook
-         *  8. testcase7() - try to add duplicate object AddressBook
-         *  9. testcase8() - try to add illegal load AddressBook
-         * 10. testcase9() - try to add illegal operation AddressBook
-         * 11. testcase10() - try to add illegal operation AddressBook
-         *
-         * Other tests:
-         * 1. file does not exists() on loading
-         * 2. file has data in incorrect format
-         * 3. file is empty
-         * 4. write() - test writing AddressBooks files
-         * 5. read() - test read AddressBooks files
-
+* test case to test writing and loading Account files
+*  1. set() - create Account with multiple accomodationReservation.
+*  2. testcase1() - get and print each AccomodationReservation and Account price
+*  3. testcase2() - add and check another AccomodationReservation
+*  4. testcase3() - save Account to file
+*  5. testcase4() - save Account to file and then read it back into another Account object
+*  6. testcase5() - load Account and then edit and check AccomodationReservation
+*  7. testcase6() - load Account and then delete and check AccomodationReservation
+*  8. testcase7() - try to add duplicate object AccomodationReservation
+*  9. testcase8() - try to add illegal load AccomodationReservation
+* 10. testcase9() - try to add illegal operation AccomodationReservation
+*
+* Other tests:
+* 1. file does not exists on loading
+* 2. file has data in incorrect format
+* 3. file is empty
+* 4. write() - test writing Account files
+* 5. read() - test read Account files
 
 
-        logger.info("SWEN 656 - Earl L. Wilkerson Jr.");
-        logger.info("Welcome Address Books!!!");
-
-        System.out.println("------------------------------------");
-        System.out.println();
-        System.out.println("SWEN 656 - Earl L. Wilkerson Jr.");
-        System.out.println();
-        System.out.println("------------------------------------");
-        System.out.println("Welcome Address Books!!!");
-        System.out.println("------------------------------------");
-        System.out.println();
 
 	write();
 	read();
+
 	testcase1();
 	testcase2();
 	testcase3();
@@ -77,14 +65,16 @@ public class AccomodationReservationManagementMvcApplication {
 	testcase7();
 	testcase8();
 	testcase9();
-	testcase10();
+
+
 }
 
-public static String ew_filename() throws IOException {
+public static final String EW_FileName() throws IOException {
 
 	final String _fileName = "ew-file-test.json";
-	final String _folder = "\\src\\main\\java\\FileJSON\\";
+	final String _folder = "\\src\\main\\java\\com\\company\\FileJSON\\";
 	final Path currentDir = Paths.get(".",_folder);
+
 
 	if (!Files.isDirectory(currentDir)) {
 		Files.createDirectory(currentDir);
@@ -98,43 +88,351 @@ public static String ew_filename() throws IOException {
 	}
 
 	return fileName.toString();
+
 }
 
-// create AddressBooks with multiple reservations
-private static AddressBooks setup() {
-	AddressBooks addressBooks = null;
+// create Account with multiple reservations
+private static Account setup() {
+	Account myAccount = null;
 	try {
 
-		// create AddressBooks objects
+		// create reservation objects
+		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
+		Address addr2 = new Address("65 S Main St", "Rockville", "MD", "23123");
+		Address addr3 = new Address("75 S Main St", "Rockville", "MD", "23123");
 
-		Address addr = new Address("123 Main St", "Cooksville", "MD", "20876");
-		Address addr2 = new Address("1 Here Dr", "Rockville", "MD", "11111");
-		Address addr3 = new Address("333 Elm St", "Largo", "MD", "21726");
-		Address addr4 = new Address("1133 Jockey Ct", "Henrico", "VA", "23231");
+		CabinAccommodationReservation cabinAccommodationReservation = new CabinAccommodationReservation("C123456789", "draft", "804-999-9991", addr2,  null, LocalDate.of(2028, Month.OCTOBER, 4),  7,  3,  1,  2,  901, true,true);
+		HotelAccommodationReservation hotelAccommodationReservation = new HotelAccommodationReservation("H123456789", "draft", "804-999-9992", addr3,  null, LocalDate.of(2028, Month.JANUARY, 10),  7,  2,  1,  1,  600, true);
+		HouseAccommodationReservation houseAccommodationReservation = new HouseAccommodationReservation("O123456789", "draft", "804-999-9993", addr3,  null, LocalDate.of(2028, Month.JANUARY, 20),  7,  4,  1,  2,  1200, 4);
 
-		User user = new User(LocalDate.of(1970, Month.JANUARY, 1),"Bill Smith", addr,  "301-555-1234","billsmith@gmail.com");
-		User user2 = new User(LocalDate.of(1971, Month.JANUARY, 11),"Sally Jones", addr2, "240-888-3400","sallyjone@gmail.com");
-		User user3 = new User(LocalDate.of(1972, Month.JANUARY, 21),"Mohamad Smith", addr3, "240-777-9999","mohamadsmith@gmail.com");
-		User user4 = new User(LocalDate.of(1973, Month.JANUARY, 31),"Earl Wilkerson", addr4,  "804-222-4012","ewilkerson@gmail.com");
-
-		AddressBook addressBook = new AddressBook(user);
-		AddressBook addressBook2 = new AddressBook(user2);
-		AddressBook addressBook3 = new AddressBook(user3);
-		AddressBook addressBook4 = new AddressBook(user4);
-
-		addressBooks = new AddressBooks(addressBook);
-		addressBooks.addAddressBooks(addressBook2);
-		addressBooks.addAddressBooks(addressBook3);
-		addressBooks.addAddressBooks(addressBook4);
+		// create Account with cabin and and then add other accomodation reservations
+		myAccount = new Account(new User("Earl Wilkerson", addr, "804-222-4012","ewilkerson@gmail.com"), "PH Reunion", cabinAccommodationReservation);
+		myAccount.addAccommodationReservation(hotelAccommodationReservation);
+		myAccount.addAccommodationReservation(houseAccommodationReservation);
 
 	} catch (Exception e) {
 		String error = "Setup failed: ";
 		System.out.println(error + e.getMessage());
-		logger.error(error, e);
 		System.out.println();
 	}
 
-	return addressBooks;
+	return myAccount;
+}
+
+// get and print each AccomodationReservation and Account price
+public static void testcase1()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 1: each reservation:");
+		System.out.println("**************************************");
+
+		Account myAccount = setup();
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+		}
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+	} catch (Exception e)
+	{
+
+		String error = "Test Case 1 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+
+	}
+	System.out.println();
+}
+
+// add and check another AccomodationReservation
+public static void testcase2()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 2: two cabin AccomodationReservations:");
+		System.out.println("**************************************");
+
+		Address addr2 = new Address("100 S Main St", "Rockville", "MD", "23123");
+
+		Account myAccount = setup();
+
+		// add second cabin
+		CabinAccommodationReservation cabinAccommodationReservation2 = new CabinAccommodationReservation("C223456789", "draft", "804-999-8991", addr2,  null, LocalDate.of(2028, Month.OCTOBER, 4),  7,  3,  1,  2,  901, true,true);
+		myAccount.addAccommodationReservation(cabinAccommodationReservation2);
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+		}
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 2 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// save Account to file
+public static void testcase3()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 3: save to file:");
+		System.out.println("**************************************");
+
+		Account myAccount = setup();
+		myAccount.saveToFile(EW_FileName());
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+		}
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 3 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// save Account to file and then read it back into another Account object
+public static void testcase4()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 4: load from file:");
+		System.out.println("**************************************");
+
+		// create and save file
+		Account setAccount = setup();
+		setAccount.saveToFile(EW_FileName());
+
+		// load
+		Account myAccount = new Account(EW_FileName());
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+		}
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 4 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// load Account and then edit and check AccomodationReservation
+public static void testcase5()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 5: edit AccomodationReservations:");
+		System.out.println("**************************************");
+
+		ArrayList<String> conflist = new ArrayList<>();
+		Address addr2 = new Address("100 S Main St", "Rockville", "MD", "23123");
+
+		// create and save file
+		Account setAccount = setup();
+		setAccount.saveToFile(EW_FileName());
+
+		// load
+		Account myAccount = new Account(EW_FileName());
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+			conflist.add(ar.getConfirmationNumber());
+		}
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+		System.out.println("Start Edit");
+		System.out.println();
+
+		CabinAccommodationReservation cabinAccommodationReservation = new CabinAccommodationReservation("C123456789", "draft", "804-999-8991", addr2,  null, LocalDate.of(2029, Month.OCTOBER, 4),  7,  3,  2,  2,  1500, true,true);
+		myAccount.updateAccommodationReservation(cabinAccommodationReservation);
+
+		conflist.clear();
+		list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+			conflist.add(ar.getConfirmationNumber());
+		}
+
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 5 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// load Account and then delete and check AccomodationReservation
+public static void testcase6()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 6: delete AccomodationReservations:");
+		System.out.println("**************************************");
+
+		ArrayList<String> conflist = new ArrayList<>();
+
+		// create and save file
+		Account setAccount = setup();
+		setAccount.saveToFile(EW_FileName());
+
+		// load
+		Account myAccount = new Account(EW_FileName());
+
+		List<AccommodationReservation> list = myAccount.getAccommodationReservations();
+		for (AccommodationReservation ar : list) {
+			System.out.println(ar);
+			conflist.add(ar.getConfirmationNumber());
+		}
+
+
+		System.out.println();
+		System.out.println("Price: $" + myAccount.calculatePrice());
+		System.out.println();
+
+		System.out.println("Start Deletes");
+		System.out.println();
+
+		while (!conflist.isEmpty()) {
+			myAccount.deleteAccommodationReservation(conflist.get(0));
+			conflist.remove(0);
+		}
+
+		if (myAccount.getAccommodationReservations().isEmpty())
+			System.out.println("All reservations deleted");
+		else
+			System.out.println("Reservation left="+myAccount.getAccommodationReservations().size());
+
+		System.out.println();
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 6 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// try to add duplicate object AccomodationReservation
+public static void testcase7()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 7: AccomodationReservation exists:");
+		System.out.println("**************************************");
+
+		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
+		Address addr2 = new Address("65 S Main St", "Rockville", "MD", "23123");
+
+		CabinAccommodationReservation cabinAccommodationReservation = new CabinAccommodationReservation("C123456789", "draft", "804-999-9991", addr2,  null, LocalDate.of(2028, Month.OCTOBER, 4),  7,  3,  1,  2,  901, true,true);
+
+		Account myAccount = new Account(new User("Mike", addr, "804-222-4012","ewilkerson@gmail.com"), "PH Reunion", cabinAccommodationReservation);
+
+		// add second cabin
+		CabinAccommodationReservation cabinAccommodationReservation2 = new CabinAccommodationReservation("C123456789", "draft", "804-999-9991", addr2,  null, LocalDate.of(2028, Month.OCTOBER, 4),  7,  3,  1,  2,  901, true,true);
+		myAccount.addAccommodationReservation(cabinAccommodationReservation2);
+
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 7 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// try to add illegal load AccomodationReservation
+public static void testcase8()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 8: AccomodationReservation is illegal load:");
+		System.out.println("**************************************");
+
+		String fileName = "";
+
+		// create and save file
+		Account setAccount = setup();
+		setAccount.saveToFile(fileName);
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 8 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
+}
+
+// try to add illegal operation AccomodationReservation
+public static void testcase9()
+{
+	try
+	{
+		System.out.println("**************************************");
+		System.out.println("Test Case 9: AccomodationReservation is illegal operation:");
+		System.out.println("**************************************");
+
+		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
+		Address addr2 = new Address("65 S Main St", "Rockville", "MD", "23123");
+
+		CabinAccommodationReservation cabinAccommodationReservation = new CabinAccommodationReservation("C123456789", "ddraft", "804-999-9991", addr2,  null, LocalDate.of(2028, Month.OCTOBER, 4),  7,  3,  1,  2,  901, true,true);
+
+
+	} catch (Exception e)
+	{
+		String error = "Test Case 9 Error: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+	}
+	System.out.println();
 }
 
 public static void write() {
@@ -145,36 +443,34 @@ public static void write() {
 
 	try {
 
-		AddressBooks setAddressBooks = setup();
-		List<AddressBook> list = setAddressBooks.getAddressBooks();
-
-		// print each object's data using toString()
-		for (AddressBook addressBook : list) {
-			System.out.println(addressBook.getUser().toString());
-		}
+		Account myAccount = setup();
 
 		// print Account data using toString()
 		System.out.println();
-		System.out.println(setAddressBooks);
+		System.out.println(myAccount);
 
 		// print Account data formatted
 		System.out.println();
-		System.out.println(setAddressBooks.toStringFormatted());
+		System.out.println(myAccount.toStringFormatted());
 
 		// write trip to file
-		setAddressBooks.saveToFile(ew_filename());
-		System.out.println("Saving...");
+		myAccount.saveToFile(EW_FileName());
 
 	} catch (RuntimeException e)
 	{
 		String error = "Write setup failed: ";
 		System.out.println(error + e.getMessage());
-		logger.error(error, e);
 		System.out.println();
 	} catch (FileNotFoundException e) {
-		logger.error("FileNotFoundException: ", e);
+		String error = "FileNotFoundException: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+
 	} catch (IOException e) {
-		logger.error("IOException: ", e);
+		String error = "IOException: ";
+		System.out.println(error + e.getMessage());
+		System.out.println();
+
 	}
 
 	System.out.println();
@@ -189,384 +485,25 @@ public static void read() {
 
 	try {
 
-		ManageAddressBooks org = new ManageAddressBooks();
-		org.openFromFile(ew_filename());  // loads trip
+		ManageAccount org = new ManageAccount();
+		org.openFromFile(EW_FileName());  // loads trip
 
-		AddressBooks addressBooks = org.getManageAddressBooks();
-		System.out.println();
-		System.out.println(addressBooks.toString());
+		Account myAccount = org.getAccount();
+		System.out.println(myAccount.toString());
 
 		// print Trip data formatted
 		System.out.println();
-		System.out.println(addressBooks.toStringFormatted());
+		System.out.println(myAccount.toStringFormatted());
 
 	}catch (Exception e) {
 		String error = "Read failed: ";
 		System.out.println(error + e.getMessage());
-		logger.error(error, e);
 		System.out.println();
 	}
 
 	System.out.println();
 
 }
-
-// get and print each AddressBook and AddressBooks
-public static void testcase1()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 1: each AddressBook");
-	System.out.println("**************************************");
-
-	try
-	{
-		AddressBooks addressBooks = setup();
-
-		List<AddressBook> list = addressBooks.getAddressBooks();
-		for (AddressBook addressBook : list) System.out.println(addressBook);
-		System.out.println();
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 1 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-}
-
-// add and check another AddressBook
-public static void testcase2()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 2: Add AddressBook");
-	System.out.println("**************************************");
-
-	try
-	{
-		AddressBooks addressBooks = setup();
-
-		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
-		User user = new User(LocalDate.of(1976, Month.JANUARY, 31),"Tara Wilkerson", addr,  "804-222-4012","1bailey2@gmail.com");
-		AddressBook addressBook = new AddressBook(user);
-		addressBooks.addAddressBooks(addressBook);
-
-		List<AddressBook> list = addressBooks.getAddressBooks();
-		for (AddressBook book : list) System.out.println(book);
-		System.out.println();
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 2 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-}
-
-// save Account to file
-public static void testcase3()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 3: save to file");
-	System.out.println("**************************************");
-
-	try
-	{
-		AddressBooks addressBooks = setup();
-		addressBooks.saveToFile(ew_filename());
-
-		List<AddressBook> list = addressBooks.getAddressBooks();
-		for (AddressBook addressBook : list) System.out.println(addressBook);
-
-		System.out.println();
-
-	} catch (RuntimeException e)
-	{
-		String error = "Test Case 3 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	} catch (FileNotFoundException e) {
-		logger.error("FileNotFoundException: ", e);
-	} catch (IOException e) {
-		logger.error("IOException: ", e);
-	}
-
-	System.out.println();
-}
-
-// save AddressBooks to file and then read it back into another AddressBooks object
-public static void testcase4()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 4: load from file");
-	System.out.println("**************************************");
-
-	try
-	{
-		// create and save file
-		AddressBooks setAddressBooks = setup();
-		setAddressBooks.saveToFile(ew_filename());
-
-		// load
-		AddressBooks addressBooks = new AddressBooks(ew_filename());
-
-		List<AddressBook> list = addressBooks.getAddressBooks();
-		for (AddressBook addressBook : list) System.out.println(addressBook);
-		System.out.println();
-
-	} catch (RuntimeException e)
-	{
-		String error = "Test Case 4 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	} catch (FileNotFoundException e) {
-		logger.error("FileNotFoundException: ", e);
-	} catch (IOException e) {
-		logger.error("IOException: ", e);
-	}
-
-	System.out.println();
-}
-
-// load AddressBooks and then edit and check AddressBook
-public static void testcase5()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 5: edit AddressBook");
-	System.out.println("**************************************");
-
-	try
-	{
-		AddressBooks setAddressBooks = setup();
-		setAddressBooks.saveToFile(ew_filename());
-
-		List<AddressBook> list = setAddressBooks.getAddressBooks();
-
-		for (AddressBook book : list) {
-			System.out.println(book);
-		}
-
-		System.out.println();
-		System.out.println("Start Edit");
-		System.out.println();
-
-		// load
-		AddressBooks addressBooks = new AddressBooks(ew_filename());
-
-		Address addr = new Address("123 Main St", "Cooksville", "MD", "20871");
-		User user = new User(LocalDate.of(1970, Month.JANUARY, 1),"William Smith", addr,  "301-555-1234","billsmith@gmail.com");
-
-		AddressBook addressBook = new AddressBook(user);
-		addressBooks.updateAddressBooks(addressBook);
-
-		List<AddressBook>  listUpdate = addressBooks.getAddressBooks();
-		for (AddressBook book : listUpdate) {
-			System.out.println(book);
-		}
-
-	} catch (RuntimeException e)
-	{
-		String error = "Test Case 5 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	} catch (FileNotFoundException e) {
-		logger.error("FileNotFoundException: ", e);
-	} catch (IOException e) {
-		logger.error("IOException: ", e);
-	}
-
-	System.out.println();
-}
-
-// load AddressBooks and then delete and check AddressBook
-public static void testcase6()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 6: delete AddressBook");
-	System.out.println("**************************************");
-
-	try
-	{
-		ArrayList<LocalDate> conflist = new ArrayList<>();
-
-		AddressBooks setAddressBooks = setup();
-		setAddressBooks.saveToFile(ew_filename());
-
-		// load
-		AddressBooks addressBooks = new AddressBooks(ew_filename());
-
-		List<AddressBook> list = addressBooks.getAddressBooks();
-		for (AddressBook addressBook : list) {
-			System.out.println(addressBook);
-			conflist.add(addressBook.getUser().getDateOfBirth());
-		}
-
-		System.out.println();
-		System.out.println("Start Deletes");
-		System.out.println();
-
-		while (!conflist.isEmpty()) {
-			addressBooks.deleteAddressBooks(conflist.get(0));
-			System.out.println(conflist.get(0) + " delete.");
-			conflist.remove(0);
-
-			System.out.println();
-
-			List<AddressBook> list2 = addressBooks.getAddressBooks();
-			for (AddressBook addressBook : list2) {
-				System.out.println("   " + addressBook);
-			}
-			System.out.println();
-		}
-
-		if (addressBooks.getAddressBooks().isEmpty()) {
-			System.out.println("All addressBook deleted");
-		} else {
-			System.out.println("AddressBook left=" + addressBooks.getAddressBooks().size());
-		}
-
-		System.out.println();
-
-	} catch (RuntimeException e)
-	{
-		String error = "Test Case 6 Error: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	} catch (FileNotFoundException e) {
-		logger.error("FileNotFoundException: ", e);
-	} catch (IOException e) {
-		logger.error("IOException: ", e);
-	}
-
-	System.out.println();
-}
-
-// try to add duplicate object AddressBook
-public static void testcase7()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 7: AddressBook exists");
-	System.out.println("**************************************");
-
-	AddressBooks addressBooks;
-	try
-	{
-		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
-
-		User user = new User(LocalDate.of(1973, Month.JANUARY, 31),"Earl Wilkerson", addr,  "804-222-4012","ewilkerson@gmail.com");
-		User user2 = new User(LocalDate.of(1973, Month.JANUARY, 31),"Tara Wilkerson", addr,  "804-222-4012","ewilkerson@gmail.com");
-
-		AddressBook addressBook = new AddressBook(user);
-		AddressBook addressBook2 = new AddressBook(user2);
-
-		addressBooks = new AddressBooks(addressBook);
-		addressBooks.addAddressBooks(addressBook2);
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 7: caught exception as expected: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-}
-
-// try to add illegal load AddressBook
-public static void testcase8()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 8: AddressBook is illegal load");
-	System.out.println("**************************************");
-
-	try
-	{
-		String fileName = "";
-
-		// create and save file
-		AddressBooks setAddressBooks = setup();
-		setAddressBooks.saveToFile(fileName);
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 8: caught exception as expected: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-}
-
-// try to add illegal operation AddressBook
-public static void testcase9()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 9: AddressBook is illegal operation");
-	System.out.println("**************************************");
-
-	try
-	{
-		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
-
-
-		User user = new User(LocalDate.of(1973, Month.JANUARY, 1),"Earl Wilkerson", addr,  "","ewilkerson@gmail.com");
-
-		AddressBook addressBook = new AddressBook(user);
-
-		AddressBooks addressBooks = new AddressBooks(addressBook);
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 9: caught exception as expected: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-}
-
-// try to add throwing operation AddressBook
-public static void testcase10()
-{
-	System.out.println("**************************************");
-	System.out.println("Test Case 10: AddressBook is throwing operation");
-	System.out.println("**************************************");
-
-	try
-	{
-		//----------------------------------------------
-		//AddressBooksAspect - @AfterThrowing
-		//----------------------------------------------
-
-		Address addr = new Address("1133 Jockey Ct.", "Henrico", "VA", "23231");
-
-		User user = new User(LocalDate.of(1973, Month.JANUARY, 1),"Earl Wilkerson", addr,  "804-222-4012","ewilkerson@gmail.com");
-
-		AddressBook addressBook = new AddressBook(user);
-
-		AddressBooks addressBooks = new AddressBooks(addressBook);
-		addressBooks.throwingAddressBooks();
-
-		//----------------------------------------------
-
-	} catch (Exception e)
-	{
-		String error = "Test Case 10: caught exception as expected: ";
-		System.out.println(error + e.getMessage());
-		logger.error(error, e);
-		System.out.println();
-	}
-	System.out.println();
-
-}
-
 
 
 
