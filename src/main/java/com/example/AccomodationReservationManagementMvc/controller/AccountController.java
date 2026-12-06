@@ -1,6 +1,7 @@
 package com.example.AccomodationReservationManagementMvc.controller;
 
 import com.example.AccomodationReservationManagementMvc.dto.ReservationForm;
+import com.example.AccomodationReservationManagementMvc.exception.DuplicateObjectException;
 import com.example.AccomodationReservationManagementMvc.model.*;
 import com.example.AccomodationReservationManagementMvc.repository.AccountRepository;
 import com.example.AccomodationReservationManagementMvc.repository.ReservationRepository;
@@ -40,33 +41,40 @@ public class AccountController {
     }
 
     @PostMapping("/accounts/save")
-    public String saveAccount(@Valid @ModelAttribute Account account, BindingResult bindingResult) {
+    public String saveAccount(@Valid @ModelAttribute Account account, BindingResult bindingResult, Model model) {
+
+        // 1. Check if this is an existing account or a new one
+        boolean isExisting = account.getAccountNumber() != null
+                && accountRepository.existsById(account.getAccountNumber());
+
+        // 2. Return to the appropriate form immediately if validation fails
+        if (bindingResult.hasErrors()) {
+            return isExisting ? "accountEdit" : "accountAdd";
+        }
 
         try {
-        if (accountRepository.existsById(account.getAccountNumber())) {
+            if (isExisting) {
+                reservationManagerService.updateAccount(account);
+            } else {
+                // Safely ensure the account number starts with "A" without cutting off digits
+                String rawNumber = account.getAccountNumber().trim();
+                String formattedNumber = rawNumber.startsWith("A") ? rawNumber : "A" + rawNumber;
+                account.setAccountNumber(formattedNumber);
 
-            if (bindingResult.hasErrors()) {
-                return "accountEdit";
+                reservationManagerService.addAccount(account);
             }
-
-            reservationManagerService.updateAccount(account);
-        } else {
-
-            if (bindingResult.hasErrors()) {
-                return "accountAdd";
-            }
-
-            String accountNumber;
-            accountNumber = 'A' + account.getAccountNumber().substring(1);
-            account.setAccountNumber(accountNumber);
-            reservationManagerService.addAccount(account);
-        }
+        } catch (DuplicateObjectException e) {
+            logger.error("Duplicate account error: ", e);
+            bindingResult.rejectValue("accountNumber", "error.account", e.getMessage());
+            return "accountAdd";
         } catch (Exception e) {
             String error = "saveAccount Error: ";
             System.out.println(error + e.getMessage());
             logger.error(error, e);
-            System.out.println();
+            model.addAttribute("errorMessage", "An unexpected error occurred while saving the account.");
+            return isExisting ? "accountEdit" : "accountAdd";
         }
+
         return "redirect:/accounts";
     }
 
