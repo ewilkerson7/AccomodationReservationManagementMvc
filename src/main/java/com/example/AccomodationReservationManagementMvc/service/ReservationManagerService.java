@@ -56,6 +56,7 @@ public class ReservationManagerService {
     }
 
     public void deleteAccount(String accountNumber){
+
         try {
             accountRepo.deleteById(accountNumber);
         } catch (Exception e) {

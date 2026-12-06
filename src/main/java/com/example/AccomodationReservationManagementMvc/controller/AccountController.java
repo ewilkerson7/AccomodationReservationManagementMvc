@@ -17,7 +17,7 @@ public class AccountController {
 
     private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(AccountController.class);
     private final AccountRepository accountRepository;
-   private final ReservationRepository reservationRepository;
+    private final ReservationRepository reservationRepository;
     private final ReservationManagerService reservationManagerService;
 
     public AccountController(AccountRepository accountRepository, ReservationRepository reservationRepository, ReservationManagerService reservationManagerService) {
@@ -86,8 +86,17 @@ public class AccountController {
     }
 
     @GetMapping("/accounts/delete/{accountNumber}")
-    public String deleteAccount(@PathVariable String accountNumber) {
-        reservationManagerService.deleteAccount(accountNumber);
+    public String deleteAccount(@PathVariable String accountNumber, Model model) {
+        try {
+            reservationManagerService.deleteAccount(accountNumber);
+        } catch (Exception e) {
+            String error = "deleteAccount Error: ";
+            System.out.println(error + e.getMessage());
+            logger.error(error, e);
+            model.addAttribute("errorMessage", "An unexpected error occurred while saving the account.");
+            return "accounts";
+        }
+
         return "redirect:/accounts";
     }
 
@@ -117,6 +126,7 @@ public class AccountController {
         model.addAttribute("accountNumber", accountNumber);
         return "reservationAdd";
     }
+
     // New Endpoint: Process the Add Reservation form
     @PostMapping("/reservations/save")
     public String saveReservation(@Valid @ModelAttribute("reservation") ReservationForm form,
@@ -130,47 +140,68 @@ public class AccountController {
             return "reservationAdd";
         }
 
-        Reservation reservation;
-        String reservationNumber;
+        try {
 
-        String type = form.getReservationType() != null ? form.getReservationType() : "HOTEL";
-        switch (type) {
-            case "CABIN" -> {
-                CabinReservation cabin = new CabinReservation();
-                cabin.setFullKitchen(form.getFullKitchen());
-                cabin.setLoft(form.getLoft());
-                reservation = cabin;
-                reservationNumber = 'C' + form.getReservationNumber().substring(1);
+            Reservation reservation;
+            String reservationNumber;
+
+            String type = form.getReservationType() != null ? form.getReservationType() : "HOTEL";
+            switch (type) {
+                case "CABIN" -> {
+                    CabinReservation cabin = new CabinReservation();
+                    cabin.setFullKitchen(form.getFullKitchen());
+                    cabin.setLoft(form.getLoft());
+                    reservation = cabin;
+
+                    String rawNumber = form.getReservationNumber().trim();
+                    reservationNumber = rawNumber.startsWith("C") ? rawNumber : "C" + rawNumber;
+
+                }
+                case "HOUSE" -> {
+                    HouseReservation house = new HouseReservation();
+                    house.setNumberOfFloors(form.getNumberOfFloors());
+                    reservation = house;
+
+                    String rawNumber = form.getReservationNumber().trim();
+                    reservationNumber = rawNumber.startsWith("O") ? rawNumber : "O" + rawNumber;
+
+                }
+                default -> {
+                    HotelReservation hotel = new HotelReservation();
+                    hotel.setKitchenette(form.getKitchenette());
+                    reservation = hotel;
+
+                    String rawNumber = form.getReservationNumber().trim();
+                    reservationNumber = rawNumber.startsWith("H") ? rawNumber : "H" + rawNumber;
+
+                }
             }
-            case "HOUSE" -> {
-                HouseReservation house = new HouseReservation();
-                house.setNumberOfFloors(form.getNumberOfFloors());
-                reservation = house;
-                reservationNumber = 'O' + form.getReservationNumber().substring(1);
-            }
-            default -> {
-                HotelReservation hotel = new HotelReservation();
-                hotel.setKitchenette(form.getKitchenette());
-                reservation = hotel;
-                reservationNumber = 'H' + form.getReservationNumber().substring(1);
-            }
+
+            // Copy common fields
+            reservation.setReservationNumber(reservationNumber);
+            reservation.setReservationType(type);
+            reservation.setStartDate(form.getStartDate());
+            reservation.setNumberOfNights(form.getNumberOfNights());
+            reservation.setLodgingSizeSqFt(form.getLodgingSizeSqFt());
+            reservation.setNumberOfBeds(form.getNumberOfBeds());
+            reservation.setNumberOfBedrooms(form.getNumberOfBedrooms());
+            reservation.setNumberOfBathrooms(form.getNumberOfBathrooms());
+            reservation.setPhysicalAddress(form.getPhysicalAddress());
+            reservation.setMailingAddress(form.getMailingAddress());
+
+            reservationManagerService.addDraftReservation(accountNumber, reservation);
+
+        } catch (Exception e) {
+            String error = "saveReservation Error: ";
+            System.out.println(error + e.getMessage());
+            logger.error(error, e);
+            model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
+            return "reservationAdd";
         }
 
-        // Copy common fields
-        reservation.setReservationNumber(reservationNumber);
-        reservation.setReservationType(type);
-        reservation.setStartDate(form.getStartDate());
-        reservation.setNumberOfNights(form.getNumberOfNights());
-        reservation.setLodgingSizeSqFt(form.getLodgingSizeSqFt());
-        reservation.setNumberOfBeds(form.getNumberOfBeds());
-        reservation.setNumberOfBedrooms(form.getNumberOfBedrooms());
-        reservation.setNumberOfBathrooms(form.getNumberOfBathrooms());
-        reservation.setPhysicalAddress(form.getPhysicalAddress());
-        reservation.setMailingAddress(form.getMailingAddress());
-
-        reservationManagerService.addDraftReservation(accountNumber, reservation);
         return "redirect:/accounts/reservations/" + accountNumber;
     }
+
     @GetMapping("/reservations/edit/{reservationNumber}")
     public String editReservationForm(@PathVariable String reservationNumber, Model model) {
         Reservation existing = reservationRepository.findById(reservationNumber).orElseThrow();
@@ -203,41 +234,63 @@ public class AccountController {
     }
 
     @PostMapping("/reservations/update")
-    public String updateReservation(@Valid @ModelAttribute ReservationForm form, BindingResult bindingResult) {
+    public String updateReservation(@Valid @ModelAttribute ReservationForm form, BindingResult bindingResult, Model model) {
 
         if (bindingResult.hasErrors()) {
             return "reservationEdit";
         }
 
-        Reservation existing = reservationRepository.findById(form.getReservationNumber()).orElseThrow();
+        Reservation existing;
 
-        // Update fields directly on the existing managed entity (or recreate if type changed)
-        if (existing instanceof CabinReservation cabin) {
-            cabin.setFullKitchen(form.getFullKitchen());
-            cabin.setLoft(form.getLoft());
-        } else if (existing instanceof HouseReservation house) {
-            house.setNumberOfFloors(form.getNumberOfFloors());
-        } else if (existing instanceof HotelReservation hotel) {
-            hotel.setKitchenette(form.getKitchenette());
+        try {
+
+            existing = reservationRepository.findById(form.getReservationNumber()).orElseThrow();
+
+            // Update fields directly on the existing managed entity (or recreate if type changed)
+            if (existing instanceof CabinReservation cabin) {
+                cabin.setFullKitchen(form.getFullKitchen());
+                cabin.setLoft(form.getLoft());
+            } else if (existing instanceof HouseReservation house) {
+                house.setNumberOfFloors(form.getNumberOfFloors());
+            } else if (existing instanceof HotelReservation hotel) {
+                hotel.setKitchenette(form.getKitchenette());
+            }
+
+            existing.setStatus(form.getStatus());
+            existing.setStartDate(form.getStartDate());
+            existing.setNumberOfNights(form.getNumberOfNights());
+            existing.setLodgingSizeSqFt(form.getLodgingSizeSqFt());
+            existing.setNumberOfBeds(form.getNumberOfBeds());
+            existing.setNumberOfBedrooms(form.getNumberOfBedrooms());
+            existing.setNumberOfBathrooms(form.getNumberOfBathrooms());
+            existing.setPhysicalAddress(form.getPhysicalAddress());
+            existing.setMailingAddress(form.getMailingAddress());
+
+            reservationManagerService.updateReservation(existing);
+
+        } catch (Exception e) {
+            String error = "saveReservation Error: ";
+            System.out.println(error + e.getMessage());
+            logger.error(error, e);
+            model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
+            return "updateReservation";
         }
 
-        existing.setStatus(form.getStatus());
-        existing.setStartDate(form.getStartDate());
-        existing.setNumberOfNights(form.getNumberOfNights());
-        existing.setLodgingSizeSqFt(form.getLodgingSizeSqFt());
-        existing.setNumberOfBeds(form.getNumberOfBeds());
-        existing.setNumberOfBedrooms(form.getNumberOfBedrooms());
-        existing.setNumberOfBathrooms(form.getNumberOfBathrooms());
-        existing.setPhysicalAddress(form.getPhysicalAddress());
-        existing.setMailingAddress(form.getMailingAddress());
-
-        reservationManagerService.updateReservation(existing);
         return "redirect:/accounts/reservations/" + existing.getAccount().getAccountNumber();
     }
 
     @GetMapping("/reservations/delete/{reservationNumber}/{accountNumber}")
-    public String deleteReservation(@PathVariable String reservationNumber, @PathVariable String accountNumber) {
-        reservationManagerService.deleteReservation(reservationNumber);
+    public String deleteReservation(@PathVariable String reservationNumber, @PathVariable String accountNumber, Model model) {
+        try {
+            reservationManagerService.deleteReservation(reservationNumber);
+        } catch (Exception e) {
+            String error = "deleteReservation Error: ";
+            System.out.println(error + e.getMessage());
+            logger.error(error, e);
+            model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
+            return "reservations";
+        }
+
         return "redirect:/accounts/reservations/" + accountNumber;
     }
 }
