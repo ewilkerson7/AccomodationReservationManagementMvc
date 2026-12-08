@@ -10,6 +10,9 @@ import java.util.List;
 @Entity
 public class Account {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id; // Using Integer (wrapper) instead of int is also safer so null represents "unsaved"
+
     @Column(length = 10, nullable = false, unique = true)
     @Pattern(
             regexp = "^[A]\\d{9}$",
@@ -32,6 +35,15 @@ public class Account {
     private List<Reservation> reservations = new ArrayList<>();
 
     // Constructors, Getters, Setters, and toString() omitted for brevity
+
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public String getAccountNumber() {
         return accountNumber;

@@ -44,8 +44,8 @@ public class AccountController {
     public String saveAccount(@Valid @ModelAttribute Account account, BindingResult bindingResult, Model model) {
 
         // 1. Check if this is an existing account or a new one
-        boolean isExisting = account.getAccountNumber() != null
-                && accountRepository.existsById(account.getAccountNumber());
+        boolean isExisting = account.getId() != null
+                && accountRepository.existsById(account.getId());
 
         // 2. Return to the appropriate form immediately if validation fails
         if (bindingResult.hasErrors()) {
@@ -78,17 +78,17 @@ public class AccountController {
         return "redirect:/accounts";
     }
 
-    @GetMapping("/accounts/edit/{accountNumber}")
-    public String editAccountForm(@PathVariable String accountNumber, Model model) {
-        Account account = accountRepository.findById(accountNumber).orElseThrow();
+    @GetMapping("/accounts/edit/{id}")
+    public String editAccountForm(@PathVariable Integer id, Model model) {
+        Account account = accountRepository.findById(id).orElseThrow();
         model.addAttribute("account", account);
         return "accountEdit"; // Fixed: Points to accountEdit.html
     }
 
-    @GetMapping("/accounts/delete/{accountNumber}")
-    public String deleteAccount(@PathVariable String accountNumber, Model model) {
+    @GetMapping("/accounts/delete/{id}")
+    public String deleteAccount(@PathVariable Integer id, Model model) {
         try {
-            reservationManagerService.deleteAccount(accountNumber);
+            reservationManagerService.deleteAccount(id);
         } catch (Exception e) {
             String error = "deleteAccount Error: ";
             System.out.println(error + e.getMessage());
@@ -102,28 +102,33 @@ public class AccountController {
 
     // --- RESERVATION ENDPOINTS ---
 
-    @GetMapping("/accounts/reservations/{accountNumber}")
-    public String viewAccountDetails(@PathVariable String accountNumber, Model model) {
-        Account account = accountRepository.findById(accountNumber).orElse(null);
+    @GetMapping("/accounts/reservations/{id}")
+    public String viewAccountDetails(@PathVariable Integer id, Model model) {
+        Account account = accountRepository.findById(id).orElse(null);
         if (account != null) {
             model.addAttribute("reservations", account.getReservations());
-            model.addAttribute("accountNumber", accountNumber);
+            model.addAttribute("id", id);
+            model.addAttribute("accountNumber", account.getAccountNumber());
         }
         return "reservations";
     }
 
-    @GetMapping("/reservations/{reservationNumber}")
-    public String viewReservationDetails(@PathVariable String reservationNumber, Model model) {
-        Reservation reservation = reservationRepository.findById(reservationNumber).orElse(null);
+    @GetMapping("/reservations/{id}")
+    public String viewReservationDetails(@PathVariable Integer id, Model model) {
+        Reservation reservation = reservationRepository.findById(id).orElse(null);
         model.addAttribute("reservation", reservation);
         return "reservation"; // Resolves to reservation.html
     }
 
-    // New Endpoint: Serve the Add Reservation form
-    @GetMapping("/accounts/{accountNumber}/reservations/new")
-    public String newReservationForm(@PathVariable String accountNumber, Model model) {
+    @GetMapping("/accounts/{id}/reservations/new")
+    public String newReservationForm(@PathVariable("id") int accountId, Model model) {
         model.addAttribute("reservation", new ReservationForm());
-        model.addAttribute("accountNumber", accountNumber);
+        model.addAttribute("accountId", accountId);
+
+        Account account = accountRepository.findById(accountId).orElse(null);
+        if (account != null) {
+            model.addAttribute("accountNumber", account.getAccountNumber());
+        }
         return "reservationAdd";
     }
 
@@ -131,12 +136,16 @@ public class AccountController {
     @PostMapping("/reservations/save")
     public String saveReservation(@Valid @ModelAttribute("reservation") ReservationForm form,
                                   BindingResult bindingResult,
-                                  @RequestParam String accountNumber,
+                                  @RequestParam int accountId,
                                   Model model) {
 
         if (bindingResult.hasErrors()) {
             // Re-add accountNumber so the header, hidden input, and cancel button still work
-            model.addAttribute("accountNumber", accountNumber);
+            model.addAttribute("accountId", accountId);
+            Account account = accountRepository.findById(accountId).orElse(null);
+            if (account != null) {
+                model.addAttribute("accountNumber", account.getAccountNumber());
+            }
             return "reservationAdd";
         }
 
@@ -178,6 +187,7 @@ public class AccountController {
             }
 
             // Copy common fields
+
             reservation.setReservationNumber(reservationNumber);
             reservation.setReservationType(type);
             reservation.setStartDate(form.getStartDate());
@@ -189,7 +199,7 @@ public class AccountController {
             reservation.setPhysicalAddress(form.getPhysicalAddress());
             reservation.setMailingAddress(form.getMailingAddress());
 
-            reservationManagerService.addDraftReservation(accountNumber, reservation);
+            reservationManagerService.addDraftReservation(accountId, reservation);
 
         } catch (Exception e) {
             String error = "saveReservation Error: ";
@@ -199,15 +209,15 @@ public class AccountController {
             return "reservationAdd";
         }
 
-        return "redirect:/accounts/reservations/" + accountNumber;
+        return "redirect:/accounts/reservations/" + accountId;
     }
 
-    @GetMapping("/reservations/edit/{reservationNumber}")
-    public String editReservationForm(@PathVariable String reservationNumber, Model model) {
-        Reservation existing = reservationRepository.findById(reservationNumber).orElseThrow();
+    @GetMapping("/reservations/edit/{id}")
+    public String editReservationForm(@PathVariable Integer id, Model model) {
+        Reservation existing = reservationRepository.findById(id).orElseThrow();
 
         ReservationForm form = new ReservationForm();
-        form.setAccountNumber(existing.getAccount().getAccountNumber());
+        form.setAccountId(existing.getAccount().getId());
         form.setReservationNumber(existing.getReservationNumber());
         form.setReservationType(existing.getReservationType());
         form.setStatus(existing.getStatus());
@@ -244,7 +254,7 @@ public class AccountController {
 
         try {
 
-            existing = reservationRepository.findById(form.getReservationNumber()).orElseThrow();
+            existing = reservationRepository.findById(form.getId()).orElseThrow();
 
             // Update fields directly on the existing managed entity (or recreate if type changed)
             if (existing instanceof CabinReservation cabin) {
@@ -276,13 +286,13 @@ public class AccountController {
             return "updateReservation";
         }
 
-        return "redirect:/accounts/reservations/" + existing.getAccount().getAccountNumber();
+        return "redirect:/accounts/reservations/" + existing.getAccount().getId();
     }
 
-    @GetMapping("/reservations/delete/{reservationNumber}/{accountNumber}")
-    public String deleteReservation(@PathVariable String reservationNumber, @PathVariable String accountNumber, Model model) {
+    @GetMapping("/reservations/delete/{id}/{account_id}")
+    public String deleteReservation(@PathVariable Integer id, @PathVariable int accountId, Model model) {
         try {
-            reservationManagerService.deleteReservation(reservationNumber);
+            reservationManagerService.deleteReservation(id);
         } catch (Exception e) {
             String error = "deleteReservation Error: ";
             System.out.println(error + e.getMessage());
@@ -291,6 +301,6 @@ public class AccountController {
             return "reservations";
         }
 
-        return "redirect:/accounts/reservations/" + accountNumber;
+        return "redirect:/accounts/reservations/" + accountId;
     }
 }

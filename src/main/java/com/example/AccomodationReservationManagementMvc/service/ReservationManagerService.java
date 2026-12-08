@@ -21,9 +21,9 @@ public class ReservationManagerService {
     // --- ACCOUNT CRUD ---
     public Account addAccount(Account account) {
 
-        if (accountRepo.existsById(account.getAccountNumber())) {
+        if (accountRepo.existsById(account.getId())) {
             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
-                    "Account already exists on add action with the same account number: " + account.getAccountNumber()
+                    "Account already exists on add action with the same id: " + account.getId()
             );
             logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
             throw duplicateObjectException;
@@ -39,7 +39,7 @@ public class ReservationManagerService {
     }
 
     public Account updateAccount(Account account) {
-        if (!accountRepo.existsById(account.getAccountNumber())) {
+        if (!accountRepo.existsById(account.getId())) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Account not found for update."
             );
@@ -55,10 +55,10 @@ public class ReservationManagerService {
         }
     }
 
-    public void deleteAccount(String accountNumber){
+    public void deleteAccount(int id){
 
         try {
-            accountRepo.deleteById(accountNumber);
+            accountRepo.deleteById(id);
         } catch (Exception e) {
             String error = "deleteAccount Error: " + e.getMessage();
             logger.error(error, e);
@@ -68,10 +68,10 @@ public class ReservationManagerService {
     }
 
     // --- RESERVATION CRUD ---
-    public Reservation addDraftReservation(String accountNumber, Reservation reservation) {
-        if (reservationRepo.existsById(reservation.getReservationNumber())) {
+    public Reservation addDraftReservation(int id, Reservation reservation) {
+        if (reservationRepo.existsById(reservation.getId())) {
             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
-                    "Reservation object already exists with the same reservation number: " + reservation.getReservationNumber()
+                    "Reservation object already exists with the same id: " + reservation.getId()
             );
             logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
             throw duplicateObjectException;
@@ -80,7 +80,7 @@ public class ReservationManagerService {
 
         try {
 
-            Account account = accountRepo.findById(accountNumber)
+            Account account = accountRepo.findById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Account not found"));
 
             reservation.setAccount(account);
@@ -95,7 +95,7 @@ public class ReservationManagerService {
     }
 
     public Reservation updateReservation(Reservation reservation) {
-        if (!reservationRepo.existsById(reservation.getReservationNumber())) {
+        if (!reservationRepo.existsById(reservation.getId())) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Reservation not found for update."
             );
@@ -106,7 +106,7 @@ public class ReservationManagerService {
 
         try {
 
-            String currentStatus = reservationRepo.findStatusByReservationNumber(reservation.getReservationNumber());
+            String currentStatus = reservationRepo.findStatusByReservationId(reservation.getId());
 
         if ("COMPLETED".equals(currentStatus) || "CANCELLED".equals(currentStatus)) {
             throw new IllegalOperationException("Cannot modify a reservation that is already " + currentStatus);
@@ -134,9 +134,9 @@ public class ReservationManagerService {
         }
     }
 
-    public void deleteReservation(String reservationNumber) {
+    public void deleteReservation(int id) {
        try {
-            reservationRepo.deleteById(reservationNumber);
+            reservationRepo.deleteById(id);
         } catch (Exception e) {
             String error = "deleteReservation Error: " + e.getMessage();
             logger.error(error, e);

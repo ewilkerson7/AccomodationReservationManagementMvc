@@ -1,5 +1,7 @@
 package com.example.AccomodationReservationManagementMvc.dto;
 import jakarta.persistence.Column;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -7,10 +9,14 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 
 public class ReservationForm {
-    private String accountNumber;
+
+    private int accountId;
     private String reservationType = "HOTEL"; // Default selection
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
     @Column(length = 10, nullable = false, unique = true)
     @NotBlank(message = "reservationNumber is required")
     @Pattern(
@@ -52,12 +58,20 @@ public class ReservationForm {
     private boolean loft;
     private int numberOfFloors;
 
-    public String getAccountNumber() {
-        return accountNumber;
+    public Integer getId() {
+        return id;
     }
 
-    public void setAccountNumber(String accountNumber) {
-        this.accountNumber = accountNumber;
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public int getAccountId() {
+        return accountId;
+    }
+
+    public void setAccountId(int accountId) {
+        this.accountId = accountId;
     }
 
     public String getReservationNumber() {

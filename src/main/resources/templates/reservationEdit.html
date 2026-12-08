@@ -16,7 +16,7 @@
                 <form th:action="@{/reservations/update}" th:object="${reservation}" method="post">
 
                     <!-- Ensure account association isn't lost on update -->
-                    <input type="hidden" th:field="*{accountNumber}" />
+                    <input type="hidden" th:field="*{accountId}" />
 
                     <div class="mb-3">
                         <label for="reservationType" class="form-label">Type:</label>

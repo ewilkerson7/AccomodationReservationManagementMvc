@@ -22,7 +22,8 @@
                        <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
                    </ul>
                     <!-- Hidden field to pass the account number seamlessly -->
-                    <input type="hidden" name="accountNumber" th:value="${accountNumber}" />
+                    <input type="hidden" name="accountId" th:value="${accountId}" />
+                    <input type="hidden" name="accountName" th:value="${accountNumber}" />
 
                     <div class="mb-3">
                         <label for="reservationType" class="form-label">Type:</label>
@@ -119,7 +120,7 @@
 
 
                     <div class="d-flex justify-content-between mt-4">
-                        <a th:href="@{/accounts/reservations/{accountNumber}(accountNumber=${accountNumber})}" class="btn btn-secondary">Cancel</a>
+                        <a th:href="@{/accounts/reservations/{id}(id=${accountId})}" class="btn btn-secondary">Cancel</a>
                         <button type="submit" class="btn btn-success">Save Reservation</button>
                     </div>
                 </form>

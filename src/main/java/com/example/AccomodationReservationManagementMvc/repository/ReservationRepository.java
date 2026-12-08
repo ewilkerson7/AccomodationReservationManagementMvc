@@ -6,7 +6,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface ReservationRepository extends JpaRepository<Reservation, String> {
-    @Query("SELECT r.status FROM Reservation r WHERE r.reservationNumber = :reservationNumber")
-    String findStatusByReservationNumber(@Param("reservationNumber") String reservationNumber);
+public interface ReservationRepository extends JpaRepository<Reservation, Integer> {
+    @Query("SELECT r.status FROM Reservation r WHERE r.id = :id")
+    String findStatusByReservationId(@Param("id") int id);
 }

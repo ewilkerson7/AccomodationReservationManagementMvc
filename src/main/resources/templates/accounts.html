@@ -32,9 +32,9 @@
         <td th:text="${account.mailingAddress}">123 Main St, Springfield</td>
         <td th:text="${account.reservations.size()}">2</td>
         <td>
-            <a th:href="@{/accounts/reservations/{accountNumber}(accountNumber=${account.accountNumber})}" class="btn btn-sm btn-primary">Reservations</a>
-            <a th:href="@{/accounts/edit/{accountNumber}(accountNumber=${account.accountNumber})}" class="btn btn-sm btn-warning">Edit</a>
-            <a th:href="@{/accounts/delete/{accountNumber}(accountNumber=${account.accountNumber})}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+            <a th:href="@{/accounts/reservations/{id}(id=${account.id})}" class="btn btn-sm btn-primary">Reservations</a>
+            <a th:href="@{/accounts/edit/{id}(id=${account.id})}" class="btn btn-sm btn-warning">Edit</a>
+            <a th:href="@{/accounts/delete/{id}(id=${account.id})}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
         </td>
     </tr>
     </tbody>
