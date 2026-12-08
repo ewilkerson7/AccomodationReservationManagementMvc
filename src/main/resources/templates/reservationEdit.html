@@ -3,6 +3,10 @@
 <head>
     <title>Edit Reservation</title>
     <link rel="stylesheet" th:href="@{/webjars/github-com-twbs-bootstrap-/5.3.8/css/bootstrap.min.css}"/>
+    <style>
+        .error { color: red; font-size: 0.9em; }
+    </style>
+
 </head>
 <body class="container mt-5">
 
@@ -14,8 +18,13 @@
             </div>
             <div class="card-body">
                 <form th:action="@{/reservations/update}" th:object="${reservation}" method="post">
+                    <ul th:if="${#fields.hasErrors('*')}">
+                        <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
+                    </ul>
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
 
                     <!-- Ensure account association isn't lost on update -->
+                    <input type="hidden" th:field="*{id}" />
                     <input type="hidden" th:field="*{accountId}" />
 
                     <div class="mb-3">

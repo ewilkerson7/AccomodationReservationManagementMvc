@@ -1912,3 +1912,521 @@ Log session start time Mon Dec 07 21:07:50 EST 2026<br>
 <br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;	... 50 more
 </td></tr>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>My Application Logs</title>
+<style type="text/css">
+<!--
+body, table {font-family: arial,sans-serif; font-size: x-small;}
+th {background: #336699; color: #FFFFFF; text-align: left;}
+-->
+</style>
+</head>
+<body bgcolor="#FFFFFF" topmargin="6" leftmargin="6">
+<hr size="1" noshade>
+Log session start time Tue Dec 08 16:43:28 EST 2026<br>
+<br>
+<table cellspacing="0" cellpadding="4" border="1" bordercolor="#224466" width="100%">
+<tr>
+<th>Time</th>
+<th>Thread</th>
+<th>Level</th>
+<th>Category</th>
+<th>File:Line</th>
+<th>Message</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td title="http-nio-8080-exec-7 thread">http-nio-8080-exec-7</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.controller.AccountController category">com.example.AccomodationReservationManagementMvc.controller.AccountController</td>
+<td>AccountController.java:285</td>
+<td title="Message">saveReservation Error: </td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">org.springframework.dao.InvalidDataAccessApiUsageException: The given id must not be null
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.EntityManagerFactoryUtils.convertJpaAccessExceptionIfPossible(EntityManagerFactoryUtils.java:482)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:110)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:577)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:346)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy140.findById(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.updateReservation(AccountController.java:258)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: java.lang.IllegalArgumentException: The given id must not be null
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.util.Assert.notNull(Assert.java:182)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.findById(SimpleJpaRepository.java:330)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:278)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:545)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:290)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:690)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:171)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 49 more
+</td></tr>
+
+<tr>
+<td>19693</td>
+<td title="http-nio-8080-exec-4 thread">http-nio-8080-exec-4</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.controller.AccountController category">com.example.AccomodationReservationManagementMvc.controller.AccountController</td>
+<td>AccountController.java:285</td>
+<td title="Message">saveReservation Error: </td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">org.springframework.dao.InvalidDataAccessApiUsageException: The given id must not be null
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.EntityManagerFactoryUtils.convertJpaAccessExceptionIfPossible(EntityManagerFactoryUtils.java:482)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:110)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:577)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:346)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy140.findById(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.updateReservation(AccountController.java:258)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: java.lang.IllegalArgumentException: The given id must not be null
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.util.Assert.notNull(Assert.java:182)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.findById(SimpleJpaRepository.java:330)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:278)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:545)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:290)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:690)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:171)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 49 more
+</td></tr>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>My Application Logs</title>
+<style type="text/css">
+<!--
+body, table {font-family: arial,sans-serif; font-size: x-small;}
+th {background: #336699; color: #FFFFFF; text-align: left;}
+-->
+</style>
+</head>
+<body bgcolor="#FFFFFF" topmargin="6" leftmargin="6">
+<hr size="1" noshade>
+Log session start time Tue Dec 08 17:30:59 EST 2026<br>
+<br>
+<table cellspacing="0" cellpadding="4" border="1" bordercolor="#224466" width="100%">
+<tr>
+<th>Time</th>
+<th>Thread</th>
+<th>Level</th>
+<th>Category</th>
+<th>File:Line</th>
+<th>Message</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td title="http-nio-8080-exec-4 thread">http-nio-8080-exec-4</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:91</td>
+<td title="Message">addDraftReservation Error: could not execute statement [Data truncation: Data too long for column 'reservation_number' at row 1] [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]; SQL [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">org.springframework.dao.DataIntegrityViolationException: could not execute statement [Data truncation: Data too long for column 'reservation_number' at row 1] [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]; SQL [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:170)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:129)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:103)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:577)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:346)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy140.save(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.addDraftReservation(ReservationManagerService.java:88)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.addDraftReservation(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.saveReservation(AccountController.java:203)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: org.hibernate.exception.DataException: could not execute statement [Data truncation: Data too long for column 'reservation_number' at row 1] [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:53)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:189)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.id.insert.GetGeneratedKeysDelegate.performMutation(GetGeneratedKeysDelegate.java:96)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:45)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:67)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:56)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.doStaticInserts(InsertCoordinatorStandard.java:183)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.coordinateInsert(InsertCoordinatorStandard.java:123)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.insert(InsertCoordinatorStandard.java:87)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.action.internal.EntityIdentityInsertAction.execute(EntityIdentityInsertAction.java:87)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.execute(ActionQueue.java:667)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addResolvedEntityInsertAction(ActionQueue.java:291)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addInsertAction(ActionQueue.java:270)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addAction(ActionQueue.java:322)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.addInsertAction(AbstractSaveEventListener.java:384)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.performSaveOrReplicate(AbstractSaveEventListener.java:298)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.performSave(AbstractSaveEventListener.java:228)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.saveWithGeneratedId(AbstractSaveEventListener.java:144)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsTransient(DefaultPersistEventListener.java:144)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:91)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:75)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:51)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:709)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:692)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler.invoke(ExtendedEntityManagerCreator.java:360)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy132.persist(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityHandlerInvocationHandler.invokeMethod(SharedEntityManagerCreator.java:239)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler.invoke(SharedEntityManagerCreator.java:393)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy132.persist(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.save(SimpleJpaRepository.java:664)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:278)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:545)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:290)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:690)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:171)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 55 more
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'reservation_number' at row 1
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:96)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1101)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1448)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1084)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:185)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 108 more
+</td></tr>
+
+<tr>
+<td>23</td>
+<td title="http-nio-8080-exec-4 thread">http-nio-8080-exec-4</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.controller.AccountController category">com.example.AccomodationReservationManagementMvc.controller.AccountController</td>
+<td>AccountController.java:208</td>
+<td title="Message">saveReservation Error: </td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">org.springframework.dao.DataIntegrityViolationException: could not execute statement [Data truncation: Data too long for column 'reservation_number' at row 1] [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]; SQL [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:170)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:129)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:103)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:577)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:346)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:219)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy140.save(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.addDraftReservation(ReservationManagerService.java:88)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.addDraftReservation(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.saveReservation(AccountController.java:203)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: org.hibernate.exception.DataException: could not execute statement [Data truncation: Data too long for column 'reservation_number' at row 1] [insert into reservation (account_id,lodging_size_sq_ft,mailing_address,number_of_bathrooms,number_of_bedrooms,number_of_beds,number_of_nights,physical_address,reservation_number,reservation_price,start_date,status,number_of_floors,reservation_type) values (?,?,?,?,?,?,?,?,?,?,?,?,?,'HOUSE')]
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:53)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:189)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.id.insert.GetGeneratedKeysDelegate.performMutation(GetGeneratedKeysDelegate.java:96)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:45)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:67)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:56)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.doStaticInserts(InsertCoordinatorStandard.java:183)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.coordinateInsert(InsertCoordinatorStandard.java:123)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.insert(InsertCoordinatorStandard.java:87)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.action.internal.EntityIdentityInsertAction.execute(EntityIdentityInsertAction.java:87)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.execute(ActionQueue.java:667)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addResolvedEntityInsertAction(ActionQueue.java:291)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addInsertAction(ActionQueue.java:270)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.spi.ActionQueue.addAction(ActionQueue.java:322)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.addInsertAction(AbstractSaveEventListener.java:384)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.performSaveOrReplicate(AbstractSaveEventListener.java:298)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.performSave(AbstractSaveEventListener.java:228)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.AbstractSaveEventListener.saveWithGeneratedId(AbstractSaveEventListener.java:144)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsTransient(DefaultPersistEventListener.java:144)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:91)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:75)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:51)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:709)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:692)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler.invoke(ExtendedEntityManagerCreator.java:360)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy132.persist(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityHandlerInvocationHandler.invokeMethod(SharedEntityManagerCreator.java:239)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler.invoke(SharedEntityManagerCreator.java:393)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jdk.proxy4/jdk.proxy4.$Proxy132.persist(Unknown Source)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.save(SimpleJpaRepository.java:664)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:278)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:545)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:290)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:690)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:171)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 55 more
+<br>&nbsp;&nbsp;&nbsp;&nbsp;Caused by: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'reservation_number' at row 1
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:96)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1166)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1101)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1448)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:1084)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:185)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	... 108 more
+</td></tr>

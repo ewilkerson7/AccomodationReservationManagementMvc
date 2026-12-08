@@ -18,10 +18,11 @@
             </div>
             <div class="card-body">
                 <form th:action="@{/accounts/save}" th:object="${account}" method="post">
+                    <input type="hidden" th:field="*{id}" />
                     <ul th:if="${#fields.hasErrors('*')}">
                         <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
                     </ul>
-
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
                     <div class="mb-3">
                         <label for="accountNumber" class="form-label">Account Number</label>
                         <input type="text" class="form-control" id="accountNumber" th:field="*{accountNumber}" readonly>

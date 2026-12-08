@@ -3,6 +3,7 @@ package com.example.AccomodationReservationManagementMvc.service;
 import com.example.AccomodationReservationManagementMvc.exception.*;
 import com.example.AccomodationReservationManagementMvc.model.*;
 import com.example.AccomodationReservationManagementMvc.repository.*;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
@@ -21,7 +22,7 @@ public class ReservationManagerService {
     // --- ACCOUNT CRUD ---
     public Account addAccount(Account account) {
 
-        if (accountRepo.existsById(account.getId())) {
+        if (account.getId() != null && accountRepo.existsById(account.getId())) {
             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
                     "Account already exists on add action with the same id: " + account.getId()
             );
@@ -39,7 +40,7 @@ public class ReservationManagerService {
     }
 
     public Account updateAccount(Account account) {
-        if (!accountRepo.existsById(account.getId())) {
+        if (account.getId() != null && !accountRepo.existsById(account.getId())) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Account not found for update."
             );
@@ -68,18 +69,17 @@ public class ReservationManagerService {
     }
 
     // --- RESERVATION CRUD ---
+
     public Reservation addDraftReservation(int id, Reservation reservation) {
-        if (reservationRepo.existsById(reservation.getId())) {
+        if (reservation.getId() != null && reservationRepo.existsById(reservation.getId())) {
             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
                     "Reservation object already exists with the same id: " + reservation.getId()
             );
             logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
             throw duplicateObjectException;
-
         }
 
         try {
-
             Account account = accountRepo.findById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Account not found"));
 
@@ -91,11 +91,10 @@ public class ReservationManagerService {
             logger.error(error, e);
             throw e;
         }
-
     }
 
     public Reservation updateReservation(Reservation reservation) {
-        if (!reservationRepo.existsById(reservation.getId())) {
+        if (reservation.getId() != null && !reservationRepo.existsById(reservation.getId())) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Reservation not found for update."
             );
