@@ -121,11 +121,11 @@ public class AccountController {
     }
 
     @GetMapping("/accounts/{id}/reservations/new")
-    public String newReservationForm(@PathVariable("id") int accountId, Model model) {
+    public String newReservationForm(@PathVariable("id") int account_id, Model model) {
         model.addAttribute("reservation", new ReservationForm());
-        model.addAttribute("accountId", accountId);
+        model.addAttribute("account_id", account_id);
 
-        Account account = accountRepository.findById(accountId).orElse(null);
+        Account account = accountRepository.findById(account_id).orElse(null);
         if (account != null) {
             model.addAttribute("accountNumber", account.getAccountNumber());
         }
@@ -136,18 +136,18 @@ public class AccountController {
     @PostMapping("/reservations/save")
     public String saveReservation(@Valid @ModelAttribute("reservation") ReservationForm form,
                                   BindingResult bindingResult,
-                                  @RequestParam int accountId,
+                                  @RequestParam int account_id,
                                   Model model) {
 
         if (bindingResult.hasErrors()) {
             // Re-add accountNumber so the header, hidden input, and cancel button still work
-            model.addAttribute("accountId", accountId);
+            model.addAttribute("account_id", account_id);
             return "reservationAdd";
         }
 
         try {
 
-            Account account = accountRepository.findById(accountId).orElse(null);
+            Account account = accountRepository.findById(account_id).orElse(null);
             if (account != null) {
                 model.addAttribute("accountNumber", account.getAccountNumber());
             }
@@ -200,7 +200,7 @@ public class AccountController {
             reservation.setPhysicalAddress(form.getPhysicalAddress());
             reservation.setMailingAddress(form.getMailingAddress());
 
-            reservationManagerService.addDraftReservation(accountId, reservation);
+            reservationManagerService.addDraftReservation(account_id, reservation);
 
         } catch (Exception e) {
             String error = "saveReservation Error: ";
@@ -210,7 +210,7 @@ public class AccountController {
             return "reservationAdd";
         }
 
-        return "redirect:/accounts/reservations/" + accountId;
+        return "redirect:/accounts/reservations/" + account_id;
     }
 
     @GetMapping("/reservations/edit/{id}")
@@ -291,8 +291,8 @@ public class AccountController {
         return "redirect:/accounts/reservations/" + existing.getAccount().getId();
     }
 
-    @GetMapping("/reservations/delete/{id}/{accountId}")
-    public String deleteReservation(@PathVariable int id, @PathVariable int accountId, Model model) {
+    @GetMapping("/reservations/delete/{id}/{account_id}")
+    public String deleteReservation(@PathVariable int id, @PathVariable int account_id, Model model) {
         try {
             reservationManagerService.deleteReservation(id);
         } catch (Exception e) {
@@ -300,9 +300,9 @@ public class AccountController {
             System.out.println(error + e.getMessage());
             logger.error(error, e);
             model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
-            return "redirect:/accounts/reservations/" + accountId;
+            return "redirect:/accounts/reservations/" + account_id;
         }
 
-        return "redirect:/accounts/reservations/" + accountId;
+        return "redirect:/accounts/reservations/" + account_id;
     }
 }

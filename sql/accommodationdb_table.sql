@@ -1,5 +1,7 @@
 use accommodationdb;
 
+DROP TABLE `accommodationdb`.`reservation`;
+DROP TABLE `accommodationdb`.`account`;
 
 -- Create the Account table based on Account.java
 -- accountNumber is a 10-character string, primary key, and cannot be null[cite: 1]

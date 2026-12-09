@@ -10,7 +10,7 @@ import java.time.LocalDate;
 
 public class ReservationForm {
 
-    private int accountId;
+    private int account_id;
     private String reservationType = "HOTEL"; // Default selection
 
     @Id
@@ -67,11 +67,11 @@ public class ReservationForm {
     }
 
     public int getAccountId() {
-        return accountId;
+        return account_id;
     }
 
-    public void setAccountId(int accountId) {
-        this.accountId = accountId;
+    public void setAccountId(int account_id) {
+        this.account_id = account_id;
     }
 
     public String getReservationNumber() {
