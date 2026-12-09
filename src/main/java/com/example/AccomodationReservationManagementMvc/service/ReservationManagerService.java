@@ -5,6 +5,7 @@ import com.example.AccomodationReservationManagementMvc.model.*;
 import com.example.AccomodationReservationManagementMvc.repository.*;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+
 import java.time.LocalDate;
 
 @Service
@@ -56,7 +57,7 @@ public class ReservationManagerService {
         }
     }
 
-    public void deleteAccount(int id){
+    public void deleteAccount(int id) {
 
         try {
             accountRepo.deleteById(id);
@@ -107,24 +108,29 @@ public class ReservationManagerService {
 
             String currentStatus = reservationRepo.findStatusByReservationId(reservation.getId());
 
-        if ("COMPLETED".equals(currentStatus) || "CANCELLED".equals(currentStatus)) {
-            throw new IllegalOperationException("Cannot modify a reservation that is already " + currentStatus);
-        }
+            if ("COMPLETED".equals(currentStatus) || "CANCELLED".equals(currentStatus)) {
+                IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                        "Cannot modify a reservation that is already " + currentStatus
+                );
+                logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
 
-        if ("COMPLETED".equals(reservation.getStatus())) {
-            double perNight = calculatePricePerNight(reservation);
-            reservation.setReservationPrice(perNight * reservation.getNumberOfNights());
-            reservation.setStatus("COMPLETED");
-        } else if ("CANCELLED".equals(reservation.getStatus())) {
-            if (!reservation.getStartDate().isAfter(LocalDate.now())) {
-                throw new IllegalOperationException("Can only be cancelled if the start date is in the future: " + reservation.getReservationNumber());
+                return null;
             }
-            reservation.setStatus("CANCELLED");
-        } else {
-            reservation.setStatus(reservation.getStatus());
-        }
 
-        return reservationRepo.save(reservation);
+            if ("COMPLETED".equals(reservation.getStatus())) {
+                double perNight = calculatePricePerNight(reservation);
+                reservation.setReservationPrice(perNight * reservation.getNumberOfNights());
+                reservation.setStatus("COMPLETED");
+            } else if ("CANCELLED".equals(reservation.getStatus())) {
+                if (!reservation.getStartDate().isAfter(LocalDate.now())) {
+                    throw new IllegalOperationException("Can only be cancelled if the start date is in the future: " + reservation.getReservationNumber());
+                }
+                reservation.setStatus("CANCELLED");
+            } else {
+                reservation.setStatus(reservation.getStatus());
+            }
+
+            return reservationRepo.save(reservation);
 
         } catch (Exception e) {
             String error = "updateReservation Error: " + e.getMessage();
@@ -134,7 +140,7 @@ public class ReservationManagerService {
     }
 
     public void deleteReservation(int id) {
-       try {
+        try {
             reservationRepo.deleteById(id);
         } catch (Exception e) {
             String error = "deleteReservation Error: " + e.getMessage();
@@ -149,23 +155,24 @@ public class ReservationManagerService {
 
             double price = 120.0; // Basic price is $120[cite: 2]
 
-        if (res.getLodgingSizeSqFt() > 900) {
-            price += 15.0; // Additional fee of $15 if the lodging size is greater than 900 square feet[cite: 2]
-        }
-
-        if (res instanceof CabinReservation) {
-            CabinReservation cabin = (CabinReservation) res;
-            if (cabin.getFullKitchen()) price += 20.0; // Cabin has an additional fee of $20 for full kitchen[cite: 2]
-            if (cabin.getNumberOfBathrooms() > 1) {
-                price += 5.0 * (cabin.getNumberOfBathrooms() - 1); // $5 for each additional bathroom[cite: 2]
+            if (res.getLodgingSizeSqFt() > 900) {
+                price += 15.0; // Additional fee of $15 if the lodging size is greater than 900 square feet[cite: 2]
             }
-        } else if (res instanceof HotelReservation) {
-            HotelReservation hotel = (HotelReservation) res;
-            price += 50.0; // Hotel has an additional flat fee of $50[cite: 2]
-            if (hotel.getKitchenette()) price += 10.0; // Plus $10 for kitchenette[cite: 2]
-        }
 
-        return price;
+            if (res instanceof CabinReservation) {
+                CabinReservation cabin = (CabinReservation) res;
+                if (cabin.getFullKitchen())
+                    price += 20.0; // Cabin has an additional fee of $20 for full kitchen[cite: 2]
+                if (cabin.getNumberOfBathrooms() > 1) {
+                    price += 5.0 * (cabin.getNumberOfBathrooms() - 1); // $5 for each additional bathroom[cite: 2]
+                }
+            } else if (res instanceof HotelReservation) {
+                HotelReservation hotel = (HotelReservation) res;
+                price += 50.0; // Hotel has an additional flat fee of $50[cite: 2]
+                if (hotel.getKitchenette()) price += 10.0; // Plus $10 for kitchenette[cite: 2]
+            }
+
+            return price;
 
         } catch (Exception e) {
             String error = "calculatePricePerNight Error: " + e.getMessage();
@@ -180,8 +187,8 @@ public class ReservationManagerService {
         int x = 0;
         int y = 1;
 
-        if(x == 0) {
-          //  throw new IllegalArgumentException();
+        if (x == 0) {
+            //  throw new IllegalArgumentException();
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Error  / by zero"
             );
