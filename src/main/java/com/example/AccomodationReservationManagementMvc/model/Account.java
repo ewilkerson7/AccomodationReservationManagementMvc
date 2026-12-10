@@ -67,7 +67,10 @@ public class Account {
             logger.error(ex.getMessage(), ex);
             throw ex;
         }
-        this.accountNumber = accountNumber;
+        String trimmed = accountNumber.trim().toUpperCase();
+        // Strip any leading letters or prepend 'A' if missing
+        this.accountNumber = trimmed.startsWith("A") ? trimmed : "A" + trimmed;
+
     }
 
     public String getMailingAddress() {

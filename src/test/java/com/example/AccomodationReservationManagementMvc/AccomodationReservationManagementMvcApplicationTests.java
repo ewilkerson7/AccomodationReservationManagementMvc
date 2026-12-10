@@ -1,24 +1,38 @@
 package com.example.AccomodationReservationManagementMvc;
 
-import com.example.AccomodationReservationManagementMvc.model.Account;
+import com.example.AccomodationReservationManagementMvc.exception.DuplicateObjectException;
+import com.example.AccomodationReservationManagementMvc.exception.IllegalOperationException;
+import com.example.AccomodationReservationManagementMvc.exception.IllegalOperationException2;
+import com.example.AccomodationReservationManagementMvc.model.*;
+import com.example.AccomodationReservationManagementMvc.repository.AccountRepository;
+import com.example.AccomodationReservationManagementMvc.repository.ReservationRepository;
 import com.example.AccomodationReservationManagementMvc.service.ReservationManagerService;
 import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
+@Transactional
 @DisplayName("AccomodationReservationManagementMvcApplication Tests")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class AccomodationReservationManagementMvcApplicationTests {
 
-	private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(AccomodationReservationManagementMvcApplicationTests.class);
-	private Account account;
 
-	@Test
-	void contextLoads() {
+	@Autowired
+	private ReservationManagerService reservationManagerService;
 
-	}
+	@Autowired
+	private AccountRepository accountRepository;
+
+	@Autowired
+	private ReservationRepository reservationRepository;
+
+	private Account testAccount;
+
 
 	@BeforeAll
 	static void start() {
@@ -28,6 +42,13 @@ class AccomodationReservationManagementMvcApplicationTests {
 
 	@BeforeEach
 	void setUp() {
+		// Create and save a baseline account before each test
+		testAccount = new Account();
+		testAccount.setAccountNumber("A100000001");
+		testAccount.setMailingAddress("123 Main St, Anytown, USA");
+		testAccount.setEmailAddress("testuser@example.com");
+		testAccount.setPhoneNumber("123-456-7890");
+		testAccount = reservationManagerService.addAccount(testAccount);
 	}
 
 	@AfterEach
@@ -39,127 +60,244 @@ class AccomodationReservationManagementMvcApplicationTests {
 		System.out.println();
 	}
 
-	@DisplayName("AccountTest")
-	@Order(1)
+	// =========================================================================
+	// ACCOUNT TESTS
+	// =========================================================================
+
 	@Test
-	void accountTest() {
+	@DisplayName("Account: Auto-prepend 'A' to account number and save successfully")
+	void testAddAccountSuccess() {
+		Account account = new Account();
+		account.setAccountNumber("A987654320"); // Missing 'A' prefix
+		account.setMailingAddress("456 Oak Ave");
+		account.setEmailAddress("jane@example.com");
+		account.setPhoneNumber("(555) 123-4567");
 
-		int testCaseNum = 1;
-		String shirtPrice = "WN";
+		Account saved = reservationManagerService.addAccount(account);
 
-		int theNeck =  1; //Integer.parseInt(shirtOrder.getNeck());
-		int theWaist = 1; //Integer.parseInt(shirtOrder.getWaist());
-
-		float expected = 450.0F;
-		float actual = theWaist * theNeck;
-		float delta = 0.0000001F;
-		testPrintlnPass(testCaseNum, shirtPrice, String.valueOf(expected), String.valueOf(actual));
-		assertEquals(expected, actual,delta, "Account");
-
+		assertNotNull(saved.getId());
+		assertEquals("A987654320", saved.getAccountNumber());
+		assertEquals("jane@example.com", saved.getEmailAddress());
 	}
 
-	String[] msgTestLists(String shirtPrice, String expected, String actual) {
+	@Test
+	@DisplayName("Account: Throw DuplicateObjectException on duplicate account number")
+	void testAddDuplicateAccountThrowsException() {
+		Account duplicate = new Account();
+		duplicate.setAccountNumber("A100000001"); // Matches setUp() account
+		duplicate.setMailingAddress("789 Pine Rd");
+		duplicate.setEmailAddress("dup@example.com");
+		duplicate.setPhoneNumber("555-999-8888");
 
-		String[] messageTestLists = new String[6];
-
-		switch (shirtPrice) {
-			case "WN":
-				messageTestLists[0] = "Waist, Neck";
-				messageTestLists[1] = "Take waist size * length from neck to waist.";
-				messageTestLists[2] = "R1.1";
-				messageTestLists[3] = "   1. float sqInches = theWaist * theNeck;";
-				messageTestLists[4] = "The multiplies is " + expected;
-				messageTestLists[5] = "The multiplies is " + actual;
-				break;
-			case "SI":
-				messageTestLists[0] = "Square Inches";
-				messageTestLists[1] = "We charge 0.09 for each square inch, so it takes the value from above and multiplies by 0.09.";
-				messageTestLists[2] = "R1.2";
-				messageTestLists[3] = "   1. double cost = sqInches * 0.09;";
-				messageTestLists[4] = "The multiplies is " + expected;
-				messageTestLists[5] = "The multiplies is " + actual;
-				break;
-			case "CO":
-				messageTestLists[0] = "Collar";
-				messageTestLists[1] = "If the user selects for a collar it adds 2 to the cost";
-				messageTestLists[2] = "R1.3";
-				messageTestLists[3] = "   1. if (shirtOrder.getCollar()) cost = cost + 2.0;";
-				messageTestLists[4] = "The adds is " + expected;
-				messageTestLists[5] = "The adds is " + actual;
-				break;
-			case "SL":
-				messageTestLists[0] = "Sleeves";
-				messageTestLists[1] = "If the user selects long sleeves it adds 5 to the cost";
-				messageTestLists[2] = "R1.4";
-				messageTestLists[3] = "   1. if (shirtOrder.getSleeve()) cost = cost + 5.0;";
-				messageTestLists[4] = "The adds is " + expected;
-				messageTestLists[5] = "The adds is " + actual;
-				break;
-			case "CU":
-				messageTestLists[0] = "Currency";
-				messageTestLists[1] = "By default it computes it in US Dollars, if the user selected Euros it multiples the value by 0.88.";
-				messageTestLists[2] = "R1.5";
-				messageTestLists[3] = "   1. if (shirtOrder.getCurrency().contains(\"Euro\")) cost = cost * 0.88;";
-				messageTestLists[4] = "The multiplies is " + expected;
-				messageTestLists[5] = "The multiplies is " + actual;
-				break;
-			case "SPC":
-				messageTestLists[0] = "Shirt Price Calculator";
-				messageTestLists[1] = "The price is shown to the user.";
-				messageTestLists[2] = "R1.6";
-				messageTestLists[3] = "   1. float sqInches = theWaist * theNeck;\n" +
-						"   2. double cost = sqInches * 0.09;\n" +
-						"   3. if (shirtOrder.getCollar()) cost = cost + 2.0;\n" +
-						"   4. if (shirtOrder.getSleeve()) cost = cost + 5.0;\n" +
-						"   5. if (shirtOrder.getCurrency().contains(\"Euro\")) cost = cost * 0.88;";
-				messageTestLists[4] = expected;
-				messageTestLists[5] = actual;
-				break;
-		}
-
-		return messageTestLists;
-
+		assertThrows(DuplicateObjectException.class, () -> {
+			reservationManagerService.addAccount(duplicate);
+		});
 	}
 
-	void testPrintlnPass(int testCaseNum, String shirtPrice, String expected, String actual){
+	@Test
+	@DisplayName("Account: Update existing account details")
+	void testUpdateAccount() {
+		testAccount.setMailingAddress("999 Updated Blvd");
+		testAccount.setPhoneNumber("111-222-3333");
 
-		String[] messageTestLists = msgTestLists(shirtPrice, expected, actual);
+		Account updated = reservationManagerService.updateAccount(testAccount);
 
-		System.out.println("4.2." + testCaseNum + " Test Case " + testCaseNum + ": " + messageTestLists[0]);
-		System.out.println("Description: " + messageTestLists[1]);
-		System.out.println("Requirements: " + messageTestLists[2]);
-		System.out.println("Prerequisites: N/A");
-		System.out.println("Steps:");
-		System.out.println(messageTestLists[3]);
-		System.out.println("Expected Results: " + messageTestLists[4]);
-		System.out.println("Actual Results: " + messageTestLists[5]);
-		boolean boolVal = actual.equals(expected);
-		System.out.println("Pass/Fail: " + (boolVal ? "Pass" : "Fail"));
-		System.out.println();
-
+		assertEquals("999 Updated Blvd", updated.getMailingAddress());
+		assertEquals("111-222-3333", updated.getPhoneNumber());
 	}
 
-	void testPrintlnFail(int testCaseNum, String shirtPrice, String expected, String actual, String messageFail){
-
-		String[] messageTestLists = msgTestLists(shirtPrice, expected, actual);
-
-		System.out.println("6." + testCaseNum + " Finding " + testCaseNum);
-		System.out.println("Test Case: TC" + testCaseNum + " - " + messageTestLists[0]);
-		System.out.println("Description: " + messageTestLists[1]);
-		System.out.println("Failing Requirements: " + messageTestLists[2]);
-		System.out.println("Prerequisites: N/A");
-		System.out.println("Steps:");
-		System.out.println(messageTestLists[3]);
-		System.out.println("Expected Results: " + messageTestLists[4]);
-		System.out.println("Actual Results: " + messageTestLists[5]);
-		boolean boolVal = actual.equals(expected);
-		System.out.println("Pass/Fail: " + (boolVal ? "Pass" : "Fail"));
-		System.out.println("Defect: " + (boolVal ? "No defect." : "Yes defect."));
-		System.out.println("Screenshot of failure: " + (boolVal ? "" : String.format("%1$s\n" +
-				"                       Expected: %2$s\n" +
-				"                       Actual: %3$s", messageFail, expected, actual)));
-		System.out.println();
-
+	@Test
+	@DisplayName("Account: Model setter validation rejects blank fields")
+	void testAccountValidation() {
+		Account invalidAccount = new Account();
+		assertThrows(IllegalArgumentException.class, () -> invalidAccount.setAccountNumber("   "));
+		assertThrows(IllegalArgumentException.class, () -> invalidAccount.setEmailAddress(""));
+		assertThrows(IllegalArgumentException.class, () -> invalidAccount.setPhoneNumber(null));
 	}
 
+	// =========================================================================
+	// CABIN RESERVATION TESTS
+	// =========================================================================
+
+	@Test
+	@DisplayName("CabinReservation: Create draft and calculate completed price (with kitchen & extra baths)")
+	void testCabinReservationLifecycleAndPricing() {
+		CabinReservation cabin = new CabinReservation();
+		cabin.setReservationNumber("C00000001");
+		cabin.setReservationType("CABIN");
+		cabin.setPhysicalAddress("100 Forest Trail");
+		cabin.setMailingAddress("123 Main St");
+		cabin.setStartDate(LocalDate.now().plusDays(10));
+		cabin.setNumberOfNights(3);
+		cabin.setLodgingSizeSqFt(1200); // > 900 sq ft (+$15)
+		cabin.setNumberOfBeds(4);
+		cabin.setNumberOfBedrooms(2);
+		cabin.setNumberOfBathrooms(3);  // 2 extra bathrooms (+$10)
+		cabin.setFullKitchen(true);     // Full kitchen (+$20)
+		cabin.setLoft(true);
+
+		Reservation savedDraft = reservationManagerService.addDraftReservation(testAccount.getId(), cabin);
+		assertEquals("DRAFT", savedDraft.getStatus());
+		assertNull(savedDraft.getReservationPrice());
+
+		// Complete reservation to trigger price calculation:
+		// Base ($120) + Size > 900 ($15) + Full Kitchen ($20) + 2 Extra Baths ($10) = $165/night * 3 nights = $495.0
+		savedDraft.setStatus("COMPLETED");
+		Reservation completed = reservationManagerService.updateReservation(savedDraft);
+
+		assertEquals("COMPLETED", completed.getStatus());
+		assertEquals(495.0, completed.getReservationPrice(), 0.001);
+		assertTrue(((CabinReservation) completed).getLoft());
+	}
+
+	// =========================================================================
+	// HOTEL RESERVATION TESTS
+	// =========================================================================
+
+	@Test
+	@DisplayName("HotelReservation: Verify default room constraints and completed price (with kitchenette)")
+	void testHotelReservationDefaultsAndPricing() {
+		HotelReservation hotel = new HotelReservation();
+
+		// Verify constructor defaults
+		assertEquals(1, hotel.getNumberOfBedrooms());
+		assertEquals(1, hotel.getNumberOfBathrooms());
+		assertEquals(2, hotel.getNumberOfBeds());
+
+		hotel.setReservationNumber("H00000001");
+		hotel.setReservationType("HOTEL");
+		hotel.setPhysicalAddress("500 Downtown Plaza");
+		hotel.setMailingAddress("123 Main St");
+		hotel.setStartDate(LocalDate.now().plusDays(5));
+		hotel.setNumberOfNights(2);
+		hotel.setLodgingSizeSqFt(600); // <= 900 sq ft ($0 size fee)
+		hotel.setKitchenette(true);    // Kitchenette (+$10)
+
+		Reservation savedDraft = reservationManagerService.addDraftReservation(testAccount.getId(), hotel);
+
+		// Complete reservation to trigger price calculation:
+		// Base ($120) + Hotel Flat Fee ($50) + Kitchenette ($10) = $180/night * 2 nights = $360.0
+		savedDraft.setStatus("COMPLETED");
+		Reservation completed = reservationManagerService.updateReservation(savedDraft);
+
+		assertEquals("COMPLETED", completed.getStatus());
+		assertEquals(360.0, completed.getReservationPrice(), 0.001);
+	}
+
+	// =========================================================================
+	// HOUSE RESERVATION TESTS
+	// =========================================================================
+
+	@Test
+	@DisplayName("HouseReservation: Validate floors, create draft, and calculate completed price")
+	void testHouseReservationLifecycleAndPricing() {
+		HouseReservation house = new HouseReservation();
+
+		// Validate numberOfFloors > 0 rule
+		assertThrows(IllegalArgumentException.class, () -> house.setNumberOfFloors(0));
+
+		house.setReservationNumber("O00000001");
+		house.setReservationType("HOUSE");
+		house.setPhysicalAddress("742 Evergreen Terrace");
+		house.setMailingAddress("123 Main St");
+		house.setStartDate(LocalDate.now().plusDays(14));
+		house.setNumberOfNights(4);
+		house.setLodgingSizeSqFt(2000); // > 900 sq ft (+$15)
+		house.setNumberOfBeds(5);
+		house.setNumberOfBedrooms(4);
+		house.setNumberOfBathrooms(3);
+		house.setNumberOfFloors(2);
+
+		Reservation savedDraft = reservationManagerService.addDraftReservation(testAccount.getId(), house);
+
+		// Complete reservation to trigger price calculation:
+		// Base ($120) + Size > 900 ($15) = $135/night * 4 nights = $540.0
+		savedDraft.setStatus("COMPLETED");
+		Reservation completed = reservationManagerService.updateReservation(savedDraft);
+
+		assertEquals("COMPLETED", completed.getStatus());
+		assertEquals(540.0, completed.getReservationPrice(), 0.001);
+		assertEquals(2, ((HouseReservation) completed).getNumberOfFloors());
+	}
+
+	// =========================================================================
+	// RESERVATION BUSINESS RULES & EDGE CASES
+	// =========================================================================
+
+	@Test
+	@DisplayName("Reservation: Reject past start dates and invalid statuses")
+	void testReservationValidationRules() {
+		CabinReservation cabin = new CabinReservation();
+
+		assertThrows(IllegalArgumentException.class, () -> {
+			cabin.setStartDate(LocalDate.now().minusDays(1));
+		});
+
+		assertThrows(IllegalOperationException2.class, () -> {
+			cabin.setStatus("INVALID_STATUS");
+		});
+	}
+
+	@Test
+	@DisplayName("Reservation: Allow cancelling a future draft reservation")
+	void testCancelFutureReservation() {
+		HotelReservation hotel = new HotelReservation();
+		hotel.setReservationNumber("H00000099");
+		hotel.setReservationType("HOTEL");
+		hotel.setPhysicalAddress("200 Ocean Dr");
+		hotel.setMailingAddress("123 Main St");
+		hotel.setStartDate(LocalDate.now().plusDays(7));
+		hotel.setNumberOfNights(2);
+		hotel.setLodgingSizeSqFt(500);
+
+		Reservation draft = reservationManagerService.addDraftReservation(testAccount.getId(), hotel);
+		draft.setStatus("CANCELLED");
+
+		Reservation cancelled = reservationManagerService.updateReservation(draft);
+		assertEquals("CANCELLED", cancelled.getStatus());
+	}
+
+	@Test
+	@DisplayName("Reservation: Prevent cancelling a reservation starting today")
+	void testCancelReservationStartingTodayThrowsException() {
+		HotelReservation hotel = new HotelReservation();
+		hotel.setReservationNumber("H00000088");
+		hotel.setReservationType("HOTEL");
+		hotel.setPhysicalAddress("200 Ocean Dr");
+		hotel.setMailingAddress("123 Main St");
+		hotel.setStartDate(LocalDate.now()); // Allowed by setter, but cannot be cancelled
+		hotel.setNumberOfNights(2);
+		hotel.setLodgingSizeSqFt(500);
+
+		Reservation draft = reservationManagerService.addDraftReservation(testAccount.getId(), hotel);
+		draft.setStatus("CANCELLED");
+
+		assertThrows(IllegalOperationException.class, () -> {
+			reservationManagerService.updateReservation(draft);
+		});
+	}
+
+	@Test
+	@DisplayName("Reservation: Prevent modifying an already COMPLETED reservation")
+	void testCannotModifyCompletedReservation() {
+		HouseReservation house = new HouseReservation();
+		house.setReservationNumber("O00000077");
+		house.setReservationType("HOUSE");
+		house.setPhysicalAddress("88 Lakeview");
+		house.setMailingAddress("123 Main St");
+		house.setStartDate(LocalDate.now().plusDays(3));
+		house.setNumberOfNights(1);
+		house.setLodgingSizeSqFt(800);
+		house.setNumberOfFloors(1);
+
+		Reservation draft = reservationManagerService.addDraftReservation(testAccount.getId(), house);
+		draft.setStatus("COMPLETED");
+		Reservation completed = reservationManagerService.updateReservation(draft);
+
+		// Attempt to modify after completion
+		completed.setNumberOfNights(5);
+		Reservation result = reservationManagerService.updateReservation(completed);
+
+		assertNull(result);
+	}
 }

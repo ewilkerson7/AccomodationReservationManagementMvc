@@ -8,6 +8,7 @@ import java.util.List;
 
 @Repository
 public interface AccountRepository extends JpaRepository<Account, Integer> {
+    boolean existsByAccountNumberIgnoreCase(String accountNumber);
 
     @Query("SELECT a FROM Account a LEFT JOIN FETCH a.reservations")
     List<Account> findAllWithReservations();

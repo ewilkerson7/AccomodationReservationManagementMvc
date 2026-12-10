@@ -57,7 +57,7 @@ public class AccountController {
                 reservationManagerService.updateAccount(account);
             } else {
                 // Safely ensure the account number starts with "A" without cutting off digits
-                String rawNumber = account.getAccountNumber().trim();
+                String rawNumber = account.getAccountNumber().trim().toUpperCase();
                 String formattedNumber = rawNumber.startsWith("A") ? rawNumber : "A" + rawNumber;
                 account.setAccountNumber(formattedNumber);
 
@@ -66,6 +66,7 @@ public class AccountController {
         } catch (DuplicateObjectException e) {
             logger.error("Duplicate account error: ", e);
             bindingResult.rejectValue("accountNumber", "error.account", e.getMessage());
+            model.addAttribute("errorMessage", "Duplicate accountNumber");
             return "accountAdd";
         } catch (Exception e) {
             String error = "saveAccount Error: ";
@@ -153,37 +154,42 @@ public class AccountController {
             }
 
             Reservation reservation;
-            String reservationNumber;
-
             String type = form.getReservationType() != null ? form.getReservationType() : "HOTEL";
+            String rawNumber = form.getReservationNumber().trim().toUpperCase();
+            String expectedPrefix = switch (type) {
+                case "CABIN" -> "C";
+                case "HOUSE" -> "O";
+                default -> "H";
+            };
+
+// If the user typed a different valid prefix (e.g., 'C' when 'HOTEL' is selected), reject it
+            if (rawNumber.matches("^[CHO].*") && !rawNumber.startsWith(expectedPrefix)) {
+                bindingResult.rejectValue("reservationNumber", "error.reservation",
+                        type + " reservations must start with '" + expectedPrefix + "'.");
+                model.addAttribute("account_id", account_id);
+                return "reservationAdd";
+            }
+
+            String reservationNumber = rawNumber.startsWith(expectedPrefix)
+                    ? rawNumber
+                    : expectedPrefix + rawNumber;
+
             switch (type) {
                 case "CABIN" -> {
                     CabinReservation cabin = new CabinReservation();
                     cabin.setFullKitchen(form.getFullKitchen());
                     cabin.setLoft(form.getLoft());
                     reservation = cabin;
-
-                    String rawNumber = form.getReservationNumber().trim();
-                    reservationNumber = rawNumber.startsWith("C") ? rawNumber : "C" + rawNumber;
-
                 }
                 case "HOUSE" -> {
                     HouseReservation house = new HouseReservation();
                     house.setNumberOfFloors(form.getNumberOfFloors());
                     reservation = house;
-
-                    String rawNumber = form.getReservationNumber().trim();
-                    reservationNumber = rawNumber.startsWith("O") ? rawNumber : "O" + rawNumber;
-
                 }
                 default -> {
                     HotelReservation hotel = new HotelReservation();
                     hotel.setKitchenette(form.getKitchenette());
                     reservation = hotel;
-
-                    String rawNumber = form.getReservationNumber().trim();
-                    reservationNumber = rawNumber.startsWith("H") ? rawNumber : "H" + rawNumber;
-
                 }
             }
 
@@ -202,6 +208,12 @@ public class AccountController {
 
             reservationManagerService.addDraftReservation(account_id, reservation);
 
+        } catch (DuplicateObjectException e) {
+            logger.error("Duplicate reservation error: ", e);
+            bindingResult.rejectValue("reservationNumber", "error.reservation", e.getMessage());
+            model.addAttribute("account_id", account_id);
+            model.addAttribute("errorMessage", "Duplicate reservationNumber");
+            return "reservationAdd";
         } catch (Exception e) {
             String error = "saveReservation Error: ";
             System.out.println(error + e.getMessage());

@@ -31,6 +31,14 @@ public class ReservationManagerService {
             throw duplicateObjectException;
         }
 
+        if (accountRepo.existsByAccountNumberIgnoreCase(account.getAccountNumber())) {
+             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+                    "Account number already exists: " + account.getAccountNumber()
+            );
+            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
+            throw duplicateObjectException;
+        }
+
         try {
             return accountRepo.save(account);
         } catch (Exception e) {
@@ -80,6 +88,14 @@ public class ReservationManagerService {
             throw duplicateObjectException;
         }
 
+        if (reservationRepo.existsByReservationNumberIgnoreCase(reservation.getReservationNumber())) {
+            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+                    "Reservation number already exists: " + reservation.getReservationNumber()
+            );
+            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
+            throw duplicateObjectException;
+        }
+
         try {
             Account account = accountRepo.findById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Account not found"));
@@ -101,7 +117,6 @@ public class ReservationManagerService {
             );
             logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
             throw illegalArgumentException;
-
         }
 
         try {

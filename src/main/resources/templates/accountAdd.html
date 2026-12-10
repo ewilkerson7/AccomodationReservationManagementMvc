@@ -22,7 +22,7 @@
                         <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
                     </ul>
                     <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
-                    <input type="hidden" th:field="*{id}" />
+                    <input type="hidden" th:field="*{id}" value="1"/>
                     <div class="mb-3">
                         <label for="accountNumber" class="form-label">Account Number (10 chars, starts with 'A')</label>
                         <input type="text" class="form-control" id="accountNumber" th:field="*{accountNumber}" required maxlength="10">
