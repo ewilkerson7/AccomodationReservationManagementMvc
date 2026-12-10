@@ -1,4 +1,6 @@
 package com.example.AccomodationReservationManagementMvc.model;
+
+import io.micrometer.common.util.StringUtils;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -9,6 +11,8 @@ import java.util.List;
 
 @Entity
 public class Account {
+    private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(Account.class);
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id; // Using Integer (wrapper) instead of int is also safer so null represents "unsaved"
@@ -42,7 +46,13 @@ public class Account {
     }
 
     public void setId(Integer id) {
-        this.id = id;
+        if (id != null && id > 0) {
+            this.id = id;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("id must be positive and non-null.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public String getAccountNumber() {
@@ -50,10 +60,13 @@ public class Account {
     }
 
     public void setAccountNumber(String accountNumber) {
-
-        if (accountNumber.isBlank())
-            throw new IllegalArgumentException("accountNumber cannot be null, empty or only have white space.");
-
+        if (StringUtils.isBlank(accountNumber)) {
+            IllegalArgumentException ex = new IllegalArgumentException(
+                    "accountNumber cannot be null, empty or only have white space."
+            );
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
         this.accountNumber = accountNumber;
     }
 
@@ -62,6 +75,17 @@ public class Account {
     }
 
     public void setMailingAddress(String mailingAddress) {
+
+        if (StringUtils.isBlank(mailingAddress)) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "mailingAddress cannot be null, empty or only have white space."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+
+        }
+
+
         this.mailingAddress = mailingAddress;
     }
 
@@ -70,6 +94,16 @@ public class Account {
     }
 
     public void setEmailAddress(String emailAddress) {
+
+        if (StringUtils.isBlank(emailAddress)) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "emailAddress cannot be null, empty or only have white space."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+
+        }
+
         this.emailAddress = emailAddress;
     }
 
@@ -78,19 +112,70 @@ public class Account {
     }
 
     public void setPhoneNumber(String phoneNumber) {
+
+        if (StringUtils.isBlank(phoneNumber)) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "phoneNumber cannot be null, empty or only have white space."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+
+        }
+
         this.phoneNumber = phoneNumber;
     }
 
     public List<Reservation> getReservations() {
+
+
         return reservations;
     }
 
     public void setReservations(List<Reservation> reservations) {
+
+        if (reservations == null) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "reservations cannot be null."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+
+        }
+
         this.reservations = reservations;
+    }
+
+    public Account() {
+    }
+
+    public Account(Integer id, String accountNumber, String mailingAddress, String emailAddress, String phoneNumber) {
+        setId(id);
+        setAccountNumber(accountNumber);
+        setMailingAddress(mailingAddress);
+        setEmailAddress(emailAddress);
+        setPhoneNumber(phoneNumber);
+    }
+
+    public Account clone() {
+        return new Account(
+                this.id,
+                this.accountNumber,
+                this.mailingAddress,
+                this.emailAddress,
+                this.phoneNumber);
     }
 
     @Override
     public String toString() {
-        return super.toString();
+        return String.format(
+                "Account[id=%d, accountNumber='%s', mailingAddress='%s', emailAddress='%s', phoneNumber='%s', reservationCount=%d]",
+                this.id,
+                this.accountNumber,
+                this.mailingAddress,
+                this.emailAddress,
+                this.phoneNumber,
+                this.reservations != null ? this.reservations.size() : 0
+        );
     }
+
 }

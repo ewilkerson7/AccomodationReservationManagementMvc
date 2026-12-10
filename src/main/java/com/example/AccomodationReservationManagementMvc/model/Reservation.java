@@ -1,13 +1,21 @@
 package com.example.AccomodationReservationManagementMvc.model;
+
+import com.example.AccomodationReservationManagementMvc.exception.IllegalOperationException;
+import com.example.AccomodationReservationManagementMvc.exception.IllegalOperationException2;
+import com.example.AccomodationReservationManagementMvc.service.ReservationManagerService;
 import io.micrometer.common.util.StringUtils;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "reservation_type", discriminatorType = DiscriminatorType.STRING)
 public abstract class Reservation {
+    private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(Reservation.class);
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id; // Using Integer (wrapper) instead of int is also safer so null represents "unsaved"
@@ -39,7 +47,15 @@ public abstract class Reservation {
     }
 
     public void setId(Integer id) {
-        this.id = id;
+
+        if (id != null && id > 0) {
+            this.id = id;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("id must be positive and non-null.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
+
     }
 
     public String getReservationNumber() {
@@ -48,8 +64,13 @@ public abstract class Reservation {
 
     public void setReservationNumber(String reservationNumber) {
 
-        if (StringUtils.isBlank(reservationNumber))
-            throw new IllegalArgumentException("reservationNumber cannot be null, empty or only have white space.");
+        if (StringUtils.isBlank(reservationNumber)) {
+            IllegalArgumentException ex = new IllegalArgumentException(
+                    "reservationNumber cannot be null, empty or only have white space."
+            );
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
 
         this.reservationNumber = reservationNumber;
     }
@@ -59,6 +80,15 @@ public abstract class Reservation {
     }
 
     public void setAccount(Account account) {
+
+        if (account == null) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "account cannot be null."
+            );
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
+        }
+
         this.account = account;
     }
 
@@ -67,6 +97,15 @@ public abstract class Reservation {
     }
 
     public void setReservationType(String reservationType) {
+
+        if (StringUtils.isBlank(reservationType)) {
+            IllegalArgumentException ex = new IllegalArgumentException(
+                    "reservationType cannot be null, empty or only have white space."
+            );
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
+
         this.reservationType = reservationType;
     }
 
@@ -75,6 +114,14 @@ public abstract class Reservation {
     }
 
     public void setPhysicalAddress(String physicalAddress) {
+        if (StringUtils.isBlank(physicalAddress)) {
+            IllegalArgumentException ex = new IllegalArgumentException(
+                    "physicalAddress cannot be null, empty or only have white space."
+            );
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
+
         this.physicalAddress = physicalAddress;
     }
 
@@ -83,6 +130,14 @@ public abstract class Reservation {
     }
 
     public void setMailingAddress(String mailingAddress) {
+        if (StringUtils.isBlank(mailingAddress)) {
+            IllegalArgumentException ex = new IllegalArgumentException(
+                    "mailingAddress cannot be null, empty or only have white space."
+            );
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
+
         this.mailingAddress = mailingAddress;
     }
 
@@ -92,12 +147,18 @@ public abstract class Reservation {
 
     public void setStartDate(LocalDate startDate) {
 
-        if (startDate == null )
-            throw new IllegalArgumentException("startDate cannot be null LocalDate");
+        if (startDate == null){
+            IllegalArgumentException ex = new IllegalArgumentException("startDate cannot be null LocalDate");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
 
         //TODO: do not allow past dates
-        if(startDate.isBefore(LocalDate.now()))
-            throw new IllegalArgumentException("startDate do not allow past dates");
+        if (startDate.isBefore(LocalDate.now())){
+             IllegalArgumentException ex = new IllegalArgumentException("startDate do not allow past dates");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
 
         this.startDate = startDate;
     }
@@ -111,7 +172,9 @@ public abstract class Reservation {
         if (numberOfNights > 0) {
             this.numberOfNights = numberOfNights;
         } else {
-            System.out.println("numberOfNights capacity must be positive.");
+            IllegalArgumentException ex = new IllegalArgumentException("numberOfNights must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
     }
@@ -121,7 +184,13 @@ public abstract class Reservation {
     }
 
     public void setNumberOfBeds(int numberOfBeds) {
-        this.numberOfBeds = numberOfBeds;
+        if (numberOfBeds > 0) {
+            this.numberOfBeds = numberOfBeds;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("numberOfBeds must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public int getNumberOfBedrooms() {
@@ -129,7 +198,14 @@ public abstract class Reservation {
     }
 
     public void setNumberOfBedrooms(int numberOfBedrooms) {
-        this.numberOfBedrooms = numberOfBedrooms;
+
+        if (numberOfBedrooms > 0) {
+            this.numberOfBedrooms = numberOfBedrooms;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("numberOfBedrooms must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public int getNumberOfBathrooms() {
@@ -137,7 +213,14 @@ public abstract class Reservation {
     }
 
     public void setNumberOfBathrooms(int numberOfBathrooms) {
-        this.numberOfBathrooms = numberOfBathrooms;
+
+        if (numberOfBathrooms > 0) {
+            this.numberOfBathrooms = numberOfBathrooms;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("numberOfBathrooms must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public int getLodgingSizeSqFt() {
@@ -145,7 +228,14 @@ public abstract class Reservation {
     }
 
     public void setLodgingSizeSqFt(int lodgingSizeSqFt) {
-        this.lodgingSizeSqFt = lodgingSizeSqFt;
+
+        if (lodgingSizeSqFt > 0) {
+            this.lodgingSizeSqFt = lodgingSizeSqFt;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("lodgingSizeSqFt must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public Double getReservationPrice() {
@@ -153,7 +243,14 @@ public abstract class Reservation {
     }
 
     public void setReservationPrice(Double reservationPrice) {
-        this.reservationPrice = reservationPrice;
+
+        if (reservationPrice > 0) {
+            this.reservationPrice = reservationPrice;
+        } else {
+            IllegalArgumentException ex = new IllegalArgumentException("reservationPrice must be positive.");
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
     }
 
     public String getStatus() {
@@ -161,15 +258,62 @@ public abstract class Reservation {
     }
 
     public void setStatus(String status) {
-        this.status = status;
+
+        if (status == null || !status.matches("(?i)^(DRAFT|CANCELLED|COMPLETED)$")) {
+            IllegalOperationException2 ex = new IllegalOperationException2(reservationNumber, status);
+            logger.error(ex.getMessage(), ex);
+            throw ex;
+        }
+
+        this.status = status.toUpperCase();
     }
 
-    public Reservation(){
-
+    public Reservation() {
     }
+
+    public Reservation(Integer id, String reservationNumber, Account account,
+                       String reservationType, String physicalAddress, String mailingAddress,
+                       LocalDate startDate, int numberOfNights, int numberOfBeds,
+                       int numberOfBedrooms, int numberOfBathrooms, int lodgingSizeSqFt,
+                       Double reservationPrice, String status) {
+
+        setId(id);
+        setReservationNumber(reservationNumber);
+        setAccount(account);
+        setReservationType(reservationType);
+        setPhysicalAddress(physicalAddress);
+        setMailingAddress(mailingAddress);
+        setStartDate(startDate);
+        setNumberOfNights(numberOfNights);
+        setNumberOfBeds(numberOfBeds);
+        setNumberOfBedrooms(numberOfBedrooms);
+        setNumberOfBathrooms(numberOfBathrooms);
+        setLodgingSizeSqFt(lodgingSizeSqFt);
+        setReservationPrice(reservationPrice);
+        setStatus(status.toUpperCase());
+    }
+
+    public abstract Reservation clone();
 
     @Override
     public String toString() {
-        return super.toString();
+        return String.format(
+                "%s[id=%d, reservationNumber='%s', accountNumber='%s', reservationType='%s', physicalAddress='%s', mailingAddress='%s', startDate=%s, numberOfNights=%d, numberOfBeds=%d, numberOfBedrooms=%d, numberOfBathrooms=%d, lodgingSizeSqFt=%d, reservationPrice=%.2f, status='%s'",
+                this.getClass().getSimpleName(),
+                this.id,
+                this.reservationNumber,
+                this.account != null ? this.account.getAccountNumber() : null,
+                this.reservationType,
+                this.physicalAddress,
+                this.mailingAddress,
+                this.startDate,
+                this.numberOfNights,
+                this.numberOfBeds,
+                this.numberOfBedrooms,
+                this.numberOfBathrooms,
+                this.lodgingSizeSqFt,
+                this.reservationPrice,
+                this.status
+        );
     }
 }
