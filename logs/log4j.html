@@ -35474,3 +35474,721 @@ Log session start time Fri Dec 11 15:55:46 EST 2026<br>
 <br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
 <br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
 </td></tr>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>My Application Logs</title>
+<style type="text/css">
+<!--
+body, table {font-family: arial,sans-serif; font-size: x-small;}
+th {background: #336699; color: #FFFFFF; text-align: left;}
+-->
+</style>
+</head>
+<body bgcolor="#FFFFFF" topmargin="6" leftmargin="6">
+<hr size="1" noshade>
+Log session start time Fri Dec 11 17:28:32 EST 2026<br>
+<br>
+<table cellspacing="0" cellpadding="4" border="1" bordercolor="#224466" width="100%">
+<tr>
+<th>Time</th>
+<th>Thread</th>
+<th>Level</th>
+<th>Category</th>
+<th>File:Line</th>
+<th>Message</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td title="http-nio-8080-exec-9 thread">http-nio-8080-exec-9</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:107</td>
+<td title="Message">Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:95)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>16</td>
+<td title="http-nio-8080-exec-9 thread">http-nio-8080-exec-9</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:116</td>
+<td title="Message">deleteAccount Error: Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:95)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>3007</td>
+<td title="http-nio-8080-exec-2 thread">http-nio-8080-exec-2</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:107</td>
+<td title="Message">Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:95)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>3010</td>
+<td title="http-nio-8080-exec-2 thread">http-nio-8080-exec-2</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:116</td>
+<td title="Message">deleteAccount Error: Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:95)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>122456</td>
+<td title="http-nio-8080-exec-5 thread">http-nio-8080-exec-5</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:107</td>
+<td title="Message">Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>122458</td>
+<td title="http-nio-8080-exec-5 thread">http-nio-8080-exec-5</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:116</td>
+<td title="Message">deleteAccount Error: Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>224053</td>
+<td title="http-nio-8080-exec-8 thread">http-nio-8080-exec-8</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:107</td>
+<td title="Message">Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>224055</td>
+<td title="http-nio-8080-exec-8 thread">http-nio-8080-exec-8</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:116</td>
+<td title="Message">deleteAccount Error: Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>My Application Logs</title>
+<style type="text/css">
+<!--
+body, table {font-family: arial,sans-serif; font-size: x-small;}
+th {background: #336699; color: #FFFFFF; text-align: left;}
+-->
+</style>
+</head>
+<body bgcolor="#FFFFFF" topmargin="6" leftmargin="6">
+<hr size="1" noshade>
+Log session start time Fri Dec 11 17:35:35 EST 2026<br>
+<br>
+<table cellspacing="0" cellpadding="4" border="1" bordercolor="#224466" width="100%">
+<tr>
+<th>Time</th>
+<th>Thread</th>
+<th>Level</th>
+<th>Category</th>
+<th>File:Line</th>
+<th>Message</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td title="http-nio-8080-exec-9 thread">http-nio-8080-exec-9</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:107</td>
+<td title="Message">Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>
+
+<tr>
+<td>14</td>
+<td title="http-nio-8080-exec-9 thread">http-nio-8080-exec-9</td>
+<td title="Level"><font color="#993300"><strong>ERROR</strong></font></td>
+<td title="com.example.AccomodationReservationManagementMvc.service.ReservationManagerService category">com.example.AccomodationReservationManagementMvc.service.ReservationManagerService</td>
+<td>ReservationManagerService.java:116</td>
+<td title="Message">deleteAccount Error: Cannot delete account A123456789 because it has 2 reservation(s).</td>
+</tr>
+<tr><td bgcolor="#993300" style="color:White; font-size : xx-small;" colspan="6">java.lang.IllegalStateException: Cannot delete account A123456789 because it has 2 reservation(s).
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService.deleteAccount(ReservationManagerService.java:105)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:190)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:158)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:714)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.service.ReservationManagerService$$SpringCGLIB$$0.deleteAccount(&lt;generated&gt;)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at com.example.AccomodationReservationManagementMvc.controller.AccountController.deleteAccount(AccountController.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+<br>&nbsp;&nbsp;&nbsp;&nbsp;	at java.base/java.lang.Thread.run(Thread.java:1527)
+</td></tr>

@@ -87,18 +87,18 @@ public class AccountController {
     }
 
     @GetMapping("/accounts/delete/{id}")
-    public String deleteAccount(@PathVariable int id, Model model) { //RedirectAttributes redirectAttributes
+    public String deleteAccount(@PathVariable int id, Model model) {
         try {
             reservationManagerService.deleteAccount(id);
         } catch (IllegalStateException e) {
-           // model.addAttribute("errorMessage", "Cannot Delete Account.");
-            return "redirect:/accounts";
+            model.addAttribute("accounts", accountRepository.findAll());
+            model.addAttribute("errorMessage", "Could not delete account: " + e.getMessage());
+            return "accounts";
         } catch (Exception e) {
             String error = "deleteAccount Error: ";
             System.out.println(error + e.getMessage());
             logger.error(error, e);
             model.addAttribute("errorMessage", "An unexpected error occurred while saving the account.");
-            //redirectAttributes.addFlashAttribute("errorMessage", "Could not delete account: " + e.getMessage());
             return "accounts";
         }
 
