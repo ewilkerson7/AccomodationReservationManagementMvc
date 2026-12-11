@@ -145,13 +145,6 @@ public abstract class Reservation {
             throw ex;
         }
 
-        //TODO: do not allow past dates
-        if (startDate.isBefore(LocalDate.now())){
-             IllegalArgumentException ex = new IllegalArgumentException("startDate do not allow past dates");
-            logger.error(ex.getMessage(), ex);
-            throw ex;
-        }
-
         this.startDate = startDate;
     }
 

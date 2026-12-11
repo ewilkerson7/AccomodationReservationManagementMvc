@@ -45,4 +45,5 @@ CREATE TABLE reservation (
     PRIMARY KEY(id),
     FOREIGN KEY (account_id) REFERENCES account(id)
         ON DELETE CASCADE
+        ON UPDATE CASCADE
 );

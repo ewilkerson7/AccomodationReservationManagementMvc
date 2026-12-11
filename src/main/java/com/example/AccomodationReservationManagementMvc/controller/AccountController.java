@@ -87,14 +87,18 @@ public class AccountController {
     }
 
     @GetMapping("/accounts/delete/{id}")
-    public String deleteAccount(@PathVariable int id, Model model) {
+    public String deleteAccount(@PathVariable int id, Model model) { //RedirectAttributes redirectAttributes
         try {
             reservationManagerService.deleteAccount(id);
+        } catch (IllegalStateException e) {
+           // model.addAttribute("errorMessage", "Cannot Delete Account.");
+            return "redirect:/accounts";
         } catch (Exception e) {
             String error = "deleteAccount Error: ";
             System.out.println(error + e.getMessage());
             logger.error(error, e);
             model.addAttribute("errorMessage", "An unexpected error occurred while saving the account.");
+            //redirectAttributes.addFlashAttribute("errorMessage", "Could not delete account: " + e.getMessage());
             return "accounts";
         }
 
@@ -258,7 +262,7 @@ public class AccountController {
     }
 
     @PostMapping("/reservations/update")
-    public String updateReservation(@Valid @ModelAttribute ReservationForm form, BindingResult bindingResult, Model model) {
+    public String updateReservation(@Valid @ModelAttribute("reservation") ReservationForm form, BindingResult bindingResult, Model model) {
 
         if (bindingResult.hasErrors()) {
             return "reservationEdit";
@@ -297,7 +301,7 @@ public class AccountController {
             System.out.println(error + e.getMessage());
             logger.error(error, e);
             model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
-            return "updateReservation";
+            return "reservationEdit";
         }
 
         return "redirect:/accounts/reservations/" + existing.getAccount().getId();

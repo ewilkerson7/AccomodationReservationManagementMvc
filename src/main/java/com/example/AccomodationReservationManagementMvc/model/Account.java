@@ -35,7 +35,8 @@ public class Account {
     @Pattern(regexp = "^\\(?([0-9]{3})\\)?[-.\\s]?([0-9]{3})[-.\\s]?([0-9]{4})$", message = "Phone number must be 123-456-7890, (123) 456-7890, 123.456.7890, or 1234567890")
     private String phoneNumber; // Can be changed at any time[cite: 2]
 
-    @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true)
+    //@OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "account")
     private List<Reservation> reservations = new ArrayList<>();
 
     // Constructors, Getters, Setters, and toString() omitted for brevity

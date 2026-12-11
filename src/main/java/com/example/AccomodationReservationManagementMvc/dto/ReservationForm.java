@@ -34,8 +34,9 @@ public class ReservationForm {
 
     private String mailingAddress;
 
-    @Future(message = "startDate time must be in the future")
-    @DateTimeFormat(pattern = "yyyy-MM-dd") // Specify the date format
+    @NotNull(message = "startDate is required")
+    @Future(message = "startDate must be in the future")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate startDate;
 
     @Min(value = 1, message = "numberOfNights cannot be zero.")
@@ -143,14 +144,6 @@ public class ReservationForm {
 
     public void setMailingAddress(String mailingAddress) {
 
-        if (mailingAddress == null) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
-                    "mailingAddress cannot be null."
-            );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
-        }
-
         this.mailingAddress = mailingAddress;
     }
 
@@ -159,20 +152,6 @@ public class ReservationForm {
     }
 
     public void setStartDate(LocalDate startDate) {
-
-        if (startDate == null){
-            IllegalArgumentException ex = new IllegalArgumentException("startDate cannot be null LocalDate");
-            logger.error(ex.getMessage(), ex);
-            throw ex;
-        }
-
-        //TODO: do not allow past dates
-        if (startDate.isBefore(LocalDate.now())){
-            IllegalArgumentException ex = new IllegalArgumentException("startDate do not allow past dates");
-            logger.error(ex.getMessage(), ex);
-            throw ex;
-        }
-
         this.startDate = startDate;
     }
 

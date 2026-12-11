@@ -32,7 +32,7 @@ public class ReservationManagerService {
         }
 
         if (accountRepo.existsByAccountNumberIgnoreCase(account.getAccountNumber())) {
-             DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
                     "Account number already exists: " + account.getAccountNumber()
             );
             logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
@@ -48,16 +48,36 @@ public class ReservationManagerService {
         }
     }
 
+    @Transactional
     public Account updateAccount(Account account) {
-        if (account.getId() != null && !accountRepo.existsById(account.getId())) {
+        Account existingAccount = accountRepo.findById(account.getId())
+                .orElseThrow(() -> {
+                            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                                    "Account not found for update."
+                            );
+                            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+                            throw illegalArgumentException;
+
+                        }
+                );
+
+/*        if (account.getId() != null && !accountRepo.existsById(account.getId())) {
             IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                     "Account not found for update."
             );
             logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
             throw illegalArgumentException;
         }
+
+ */
         try {
-            return accountRepo.save(account);
+            // Only update the fields allowed to change
+            existingAccount.setMailingAddress(account.getMailingAddress());
+            existingAccount.setEmailAddress(account.getEmailAddress());
+            existingAccount.setPhoneNumber(account.getPhoneNumber());
+
+            // existingAccount.getReservations() stays untouched!
+            return accountRepo.save(existingAccount);
         } catch (Exception e) {
             String error = "updateAccount Error: " + e.getMessage();
             logger.error(error, e);
@@ -65,10 +85,32 @@ public class ReservationManagerService {
         }
     }
 
+    @Transactional
     public void deleteAccount(int id) {
 
         try {
-            accountRepo.deleteById(id);
+            Account account = accountRepo.findById(id)
+                    .orElseThrow(() -> {
+                        IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                                "Account not found with id: " + id
+                        );
+                        logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+                        throw illegalArgumentException;
+
+                    });
+
+            if (!account.getReservations().isEmpty()) {
+
+                IllegalStateException illegalStateException = new IllegalStateException(
+                        "Cannot delete account " + account.getAccountNumber() + " because it has " + account.getReservations().size() + " reservation(s)."
+                );
+                logger.error(illegalStateException.getMessage(), illegalStateException);
+                throw illegalStateException;
+            }
+
+            accountRepo.delete(account);
+            //accountRepo.deleteById(id);
+
         } catch (Exception e) {
             String error = "deleteAccount Error: " + e.getMessage();
             logger.error(error, e);
@@ -98,7 +140,14 @@ public class ReservationManagerService {
 
         try {
             Account account = accountRepo.findById(id)
-                    .orElseThrow(() -> new IllegalArgumentException("Account not found"));
+                    .orElseThrow(() -> {
+                        IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                                "Account not found"
+                        );
+                        logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+                        throw illegalArgumentException;
+
+                    });
 
             reservation.setAccount(account);
             reservation.setStatus("DRAFT");
