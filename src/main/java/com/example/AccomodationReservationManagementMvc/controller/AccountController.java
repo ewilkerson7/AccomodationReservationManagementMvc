@@ -66,7 +66,7 @@ public class AccountController {
         } catch (DuplicateObjectException e) {
             logger.error("Duplicate account error: ", e);
             bindingResult.rejectValue("accountNumber", "error.account", e.getMessage());
-            model.addAttribute("errorMessage", "Duplicate accountNumber");
+            model.addAttribute("errorMessage", "Duplicate Account Number");
             return "accountAdd";
         } catch (Exception e) {
             String error = "saveAccount Error: ";
@@ -212,7 +212,7 @@ public class AccountController {
             logger.error("Duplicate reservation error: ", e);
             bindingResult.rejectValue("reservationNumber", "error.reservation", e.getMessage());
             model.addAttribute("account_id", account_id);
-            model.addAttribute("errorMessage", "Duplicate reservationNumber");
+            model.addAttribute("errorMessage", "Duplicate Reservation Number");
             return "reservationAdd";
         } catch (Exception e) {
             String error = "saveReservation Error: ";

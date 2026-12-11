@@ -17,11 +17,10 @@
             </div>
             <div class="card-body">
                 <form th:action="@{/reservations/save}" th:object="${reservation}" method="post">
-
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
                    <ul th:if="${#fields.hasErrors('*')}">
                        <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
                    </ul>
-                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
                     <!-- Hidden field to pass the account number seamlessly -->
                     <input type="hidden" name="account_id" th:value="${account_id}" />
                     <input type="hidden" name="accountName" th:value="${accountNumber}" />

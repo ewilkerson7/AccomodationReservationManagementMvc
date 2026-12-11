@@ -40,19 +40,12 @@ public class Account {
 
     // Constructors, Getters, Setters, and toString() omitted for brevity
 
-
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
-        if (id != null && id > 0) {
-            this.id = id;
-        } else {
-            IllegalArgumentException ex = new IllegalArgumentException("id must be positive and non-null.");
-            logger.error(ex.getMessage(), ex);
-            throw ex;
-        }
+        this.id = id;
     }
 
     public String getAccountNumber() {

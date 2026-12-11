@@ -47,15 +47,7 @@ public abstract class Reservation {
     }
 
     public void setId(Integer id) {
-
-        if (id != null && id > 0) {
-            this.id = id;
-        } else {
-            IllegalArgumentException ex = new IllegalArgumentException("id must be positive and non-null.");
-            logger.error(ex.getMessage(), ex);
-            throw ex;
-        }
-
+        this.id = id;
     }
 
     public String getReservationNumber() {
@@ -130,12 +122,12 @@ public abstract class Reservation {
     }
 
     public void setMailingAddress(String mailingAddress) {
-        if (StringUtils.isBlank(mailingAddress)) {
-            IllegalArgumentException ex = new IllegalArgumentException(
-                    "mailingAddress cannot be null, empty or only have white space."
+        if (mailingAddress == null) {
+            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                    "mailingAddress cannot be null."
             );
-            logger.error(ex.getMessage(), ex);
-            throw ex;
+            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+            throw illegalArgumentException;
         }
 
         this.mailingAddress = mailingAddress;

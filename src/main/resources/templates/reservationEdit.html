@@ -18,11 +18,10 @@
             </div>
             <div class="card-body">
                 <form th:action="@{/reservations/update}" th:object="${reservation}" method="post">
+                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
                     <ul th:if="${#fields.hasErrors('*')}">
                         <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
                     </ul>
-                    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
-
                     <!-- Ensure account association isn't lost on update -->
                     <input type="hidden" th:field="*{id}" />
                     <input type="hidden" th:field="*{accountId}" />
