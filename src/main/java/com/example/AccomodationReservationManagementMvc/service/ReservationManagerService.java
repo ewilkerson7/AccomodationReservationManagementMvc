@@ -24,19 +24,19 @@ public class ReservationManagerService {
     public Account addAccount(Account account) {
 
         if (account.getId() != null && accountRepo.existsById(account.getId())) {
-            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+            DuplicateObjectException ex = new DuplicateObjectException(
                     "Account already exists on add action with the same id: " + account.getId()
             );
-            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
-            throw duplicateObjectException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         if (accountRepo.existsByAccountNumberIgnoreCase(account.getAccountNumber())) {
-            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+            DuplicateObjectException ex = new DuplicateObjectException(
                     "Account number already exists: " + account.getAccountNumber()
             );
-            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
-            throw duplicateObjectException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         try {
@@ -101,11 +101,11 @@ public class ReservationManagerService {
 
             if (!account.getReservations().isEmpty()) {
 
-                IllegalStateException illegalStateException = new IllegalStateException(
+                IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
                         "Cannot delete account " + account.getAccountNumber() + " because it has " + account.getReservations().size() + " reservation(s)."
                 );
-                logger.error(illegalStateException.getMessage(), illegalStateException);
-                throw illegalStateException;
+                logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+                throw illegalArgumentException;
             }
 
             accountRepo.delete(account);
@@ -123,19 +123,19 @@ public class ReservationManagerService {
 
     public Reservation addDraftReservation(int id, Reservation reservation) {
         if (reservation.getId() != null && reservationRepo.existsById(reservation.getId())) {
-            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+            DuplicateObjectException ex = new DuplicateObjectException(
                     "Reservation object already exists with the same id: " + reservation.getId()
             );
-            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
-            throw duplicateObjectException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         if (reservationRepo.existsByReservationNumberIgnoreCase(reservation.getReservationNumber())) {
-            DuplicateObjectException duplicateObjectException = new DuplicateObjectException(
+            DuplicateObjectException ex = new DuplicateObjectException(
                     "Reservation number already exists: " + reservation.getReservationNumber()
             );
-            logger.error(duplicateObjectException.getMessage(), duplicateObjectException);
-            throw duplicateObjectException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         try {
@@ -161,11 +161,11 @@ public class ReservationManagerService {
 
     public Reservation updateReservation(Reservation reservation) {
         if (reservation.getId() != null && !reservationRepo.existsById(reservation.getId())) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "Reservation not found for update."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         try {
@@ -173,12 +173,12 @@ public class ReservationManagerService {
             String currentStatus = reservationRepo.findStatusByReservationId(reservation.getId());
 
             if ("COMPLETED".equals(currentStatus) || "CANCELLED".equals(currentStatus)) {
-                IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                IllegalArgumentException ex = new IllegalArgumentException(
                         "Cannot modify a reservation that is already " + currentStatus
                 );
-                logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
+                logger.error(ex.getMessage(), ex);
 
-                return null;
+                throw ex;
             }
 
             if ("COMPLETED".equals(reservation.getStatus())) {
@@ -187,7 +187,12 @@ public class ReservationManagerService {
                 reservation.setStatus("COMPLETED");
             } else if ("CANCELLED".equals(reservation.getStatus())) {
                 if (!reservation.getStartDate().isAfter(LocalDate.now())) {
-                    throw new IllegalOperationException("Can only be cancelled if the start date is in the future: " + reservation.getReservationNumber());
+                    IllegalArgumentException ex = new IllegalArgumentException(
+                            "Can only be cancelled if the start date is in the future: " + reservation.getReservationNumber()
+                    );
+                    logger.error(ex.getMessage(), ex);
+
+                    throw ex;
                 }
                 reservation.setStatus("CANCELLED");
             } else {
@@ -253,11 +258,11 @@ public class ReservationManagerService {
 
         if (x == 0) {
             //  throw new IllegalArgumentException();
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "Error  / by zero"
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
     }

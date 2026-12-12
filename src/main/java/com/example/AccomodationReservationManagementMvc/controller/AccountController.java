@@ -63,10 +63,14 @@ public class AccountController {
 
                 reservationManagerService.addAccount(account);
             }
+        } catch (IllegalArgumentException e) {
+            logger.error("Account error: ", e);
+            model.addAttribute("errorMessage", "Account error: " + e);
+            return "accountEdit";
         } catch (DuplicateObjectException e) {
             logger.error("Duplicate account error: ", e);
             bindingResult.rejectValue("accountNumber", "error.account", e.getMessage());
-            model.addAttribute("errorMessage", "Duplicate Account Number");
+            model.addAttribute("errorMessage", "Duplicate account error: " + e);
             return "accountAdd";
         } catch (Exception e) {
             String error = "saveAccount Error: ";
@@ -90,9 +94,9 @@ public class AccountController {
     public String deleteAccount(@PathVariable int id, Model model) {
         try {
             reservationManagerService.deleteAccount(id);
-        } catch (IllegalStateException e) {
+        } catch (IllegalArgumentException e) {
             model.addAttribute("accounts", accountRepository.findAll());
-            model.addAttribute("errorMessage", "Could not delete account: " + e.getMessage());
+            model.addAttribute("errorMessage", "Could not delete account: " + e);
             return "accounts";
         } catch (Exception e) {
             String error = "deleteAccount Error: ";
@@ -216,7 +220,7 @@ public class AccountController {
             logger.error("Duplicate reservation error: ", e);
             bindingResult.rejectValue("reservationNumber", "error.reservation", e.getMessage());
             model.addAttribute("account_id", account_id);
-            model.addAttribute("errorMessage", "Duplicate Reservation Number");
+            model.addAttribute("errorMessage", "Duplicate reservation error: " + e);
             return "reservationAdd";
         } catch (Exception e) {
             String error = "saveReservation Error: ";
@@ -296,6 +300,10 @@ public class AccountController {
 
             reservationManagerService.updateReservation(existing);
 
+        } catch (IllegalArgumentException e) {
+            logger.error("Reservation error: ", e);
+            model.addAttribute("errorMessage", "Reservation error: " + e);
+            return "reservationEdit";
         } catch (Exception e) {
             String error = "saveReservation Error: ";
             System.out.println(error + e.getMessage());
