@@ -91,21 +91,21 @@ public class ReservationManagerService {
         try {
             Account account = accountRepo.findById(id)
                     .orElseThrow(() -> {
-                        IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                        IllegalArgumentException ex = new IllegalArgumentException(
                                 "Account not found with id: " + id
                         );
-                        logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-                        throw illegalArgumentException;
+                        logger.error(ex.getMessage(), ex);
+                        throw ex;
 
                     });
 
             if (!account.getReservations().isEmpty()) {
 
-                IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                IllegalArgumentException ex = new IllegalArgumentException(
                         "Cannot delete account " + account.getAccountNumber() + " because it has " + account.getReservations().size() + " reservation(s)."
                 );
-                logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-                throw illegalArgumentException;
+                logger.error(ex.getMessage(), ex);
+                throw ex;
             }
 
             accountRepo.delete(account);
@@ -141,11 +141,11 @@ public class ReservationManagerService {
         try {
             Account account = accountRepo.findById(id)
                     .orElseThrow(() -> {
-                        IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                        IllegalArgumentException ex = new IllegalArgumentException(
                                 "Account not found"
                         );
-                        logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-                        throw illegalArgumentException;
+                        logger.error(ex.getMessage(), ex);
+                        throw ex;
 
                     });
 
