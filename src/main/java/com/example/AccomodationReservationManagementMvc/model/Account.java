@@ -74,11 +74,11 @@ public class Account {
     public void setMailingAddress(String mailingAddress) {
 
         if (StringUtils.isBlank(mailingAddress)) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "mailingAddress cannot be null, empty or only have white space."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
 
         }
 
@@ -93,11 +93,11 @@ public class Account {
     public void setEmailAddress(String emailAddress) {
 
         if (StringUtils.isBlank(emailAddress)) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "emailAddress cannot be null, empty or only have white space."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
 
         }
 
@@ -111,11 +111,11 @@ public class Account {
     public void setPhoneNumber(String phoneNumber) {
 
         if (StringUtils.isBlank(phoneNumber)) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "phoneNumber cannot be null, empty or only have white space."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
 
         }
 
@@ -131,11 +131,11 @@ public class Account {
     public void setReservations(List<Reservation> reservations) {
 
         if (reservations == null) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "reservations cannot be null."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
 
         }
 

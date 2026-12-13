@@ -74,11 +74,11 @@ public abstract class Reservation {
     public void setAccount(Account account) {
 
         if (account == null) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "account cannot be null."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         this.account = account;
@@ -123,11 +123,11 @@ public abstract class Reservation {
 
     public void setMailingAddress(String mailingAddress) {
         if (mailingAddress == null) {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "mailingAddress cannot be null."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
         this.mailingAddress = mailingAddress;

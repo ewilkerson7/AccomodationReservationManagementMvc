@@ -52,11 +52,11 @@ public class ReservationManagerService {
     public Account updateAccount(Account account) {
         Account existingAccount = accountRepo.findById(account.getId())
                 .orElseThrow(() -> {
-                            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+                            IllegalArgumentException ex = new IllegalArgumentException(
                                     "Account not found for update."
                             );
-                            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-                            throw illegalArgumentException;
+                            logger.error(ex.getMessage(), ex);
+                            throw ex;
 
                         }
                 );

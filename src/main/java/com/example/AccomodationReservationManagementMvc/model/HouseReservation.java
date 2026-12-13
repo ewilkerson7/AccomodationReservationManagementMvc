@@ -21,11 +21,11 @@ public class HouseReservation extends Reservation {
         if (numberOfFloors > 0) {
             this.numberOfFloors = numberOfFloors;
         } else {
-            IllegalArgumentException illegalArgumentException = new IllegalArgumentException(
+            IllegalArgumentException ex = new IllegalArgumentException(
                     "numberOfFloors capacity must be positive."
             );
-            logger.error(illegalArgumentException.getMessage(), illegalArgumentException);
-            throw illegalArgumentException;
+            logger.error(ex.getMessage(), ex);
+            throw ex;
         }
 
     }

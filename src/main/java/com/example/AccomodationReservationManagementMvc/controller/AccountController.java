@@ -324,7 +324,7 @@ public class AccountController {
             System.out.println(error + e.getMessage());
             logger.error(error, e);
             model.addAttribute("errorMessage", "An unexpected error occurred while saving the reservation.");
-            return "redirect:/accounts/reservations/" + account_id;
+            return "reservationEdit";
         }
 
         return "redirect:/accounts/reservations/" + account_id;
