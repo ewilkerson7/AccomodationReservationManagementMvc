@@ -16,13 +16,9 @@ import org.springframework.web.bind.annotation.*;
 public class AccountController {
 
     private static final org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(AccountController.class);
-    private final AccountRepository accountRepository;
-    private final ReservationRepository reservationRepository;
     private final ReservationManagerService reservationManagerService;
 
-    public AccountController(AccountRepository accountRepository, ReservationRepository reservationRepository, ReservationManagerService reservationManagerService) {
-        this.accountRepository = accountRepository;
-        this.reservationRepository = reservationRepository;
+    public AccountController(ReservationManagerService reservationManagerService) {
         this.reservationManagerService = reservationManagerService;
     }
 
@@ -30,7 +26,7 @@ public class AccountController {
 
     @GetMapping("/accounts")
     public String viewAccounts(Model model) {
-        model.addAttribute("accounts", accountRepository.findAll());
+        model.addAttribute("accounts", reservationManagerService.findAllAccount());
         return "accounts";
     }
 
@@ -44,8 +40,7 @@ public class AccountController {
     public String saveAccount(@Valid @ModelAttribute Account account, BindingResult bindingResult, Model model) {
 
         // 1. Check if this is an existing account or a new one
-        boolean isExisting = account.getId() != null
-                && accountRepository.existsById(account.getId());
+        boolean isExisting = reservationManagerService.accountExists(account);
 
         // 2. Return to the appropriate form immediately if validation fails
         if (bindingResult.hasErrors()) {
@@ -85,7 +80,7 @@ public class AccountController {
 
     @GetMapping("/accounts/edit/{id}")
     public String editAccountForm(@PathVariable int id, Model model) {
-        Account account = accountRepository.findById(id).orElseThrow();
+        Account account = reservationManagerService.findAccountById(id).orElseThrow();
         model.addAttribute("account", account);
         return "accountEdit"; // Fixed: Points to accountEdit.html
     }
@@ -95,7 +90,7 @@ public class AccountController {
         try {
             reservationManagerService.deleteAccount(id);
         } catch (IllegalArgumentException e) {
-            model.addAttribute("accounts", accountRepository.findAll());
+            model.addAttribute("accounts", reservationManagerService.findAllAccount());
             model.addAttribute("errorMessage", "Could not delete account: " + e);
             return "accounts";
         } catch (Exception e) {
@@ -113,7 +108,7 @@ public class AccountController {
 
     @GetMapping("/accounts/reservations/{id}")
     public String viewAccountDetails(@PathVariable int id, Model model) {
-        Account account = accountRepository.findById(id).orElse(null);
+        Account account = reservationManagerService.findAccountById(id).orElse(null);
         if (account != null) {
             model.addAttribute("reservations", account.getReservations());
             model.addAttribute("id", id);
@@ -124,7 +119,7 @@ public class AccountController {
 
     @GetMapping("/reservations/{id}")
     public String viewReservationDetails(@PathVariable int id, Model model) {
-        Reservation reservation = reservationRepository.findById(id).orElse(null);
+        Reservation reservation = reservationManagerService.findReservationById(id).orElse(null);
         model.addAttribute("reservation", reservation);
         return "reservation"; // Resolves to reservation.html
     }
@@ -134,7 +129,7 @@ public class AccountController {
         model.addAttribute("reservation", new ReservationForm());
         model.addAttribute("account_id", account_id);
 
-        Account account = accountRepository.findById(account_id).orElse(null);
+        Account account = reservationManagerService.findAccountById(account_id).orElse(null);
         if (account != null) {
             model.addAttribute("accountNumber", account.getAccountNumber());
         }
@@ -156,7 +151,7 @@ public class AccountController {
 
         try {
 
-            Account account = accountRepository.findById(account_id).orElse(null);
+            Account account = reservationManagerService.findAccountById(account_id).orElse(null);
             if (account != null) {
                 model.addAttribute("accountNumber", account.getAccountNumber());
             }
@@ -235,7 +230,7 @@ public class AccountController {
 
     @GetMapping("/reservations/edit/{id}")
     public String editReservationForm(@PathVariable int id, Model model) {
-        Reservation existing = reservationRepository.findById(id).orElseThrow();
+        Reservation existing = reservationManagerService.findReservationById(id).orElseThrow();
 
         ReservationForm form = new ReservationForm();
         form.setId(existing.getId()); // <-- Add this
@@ -276,7 +271,7 @@ public class AccountController {
 
         try {
 
-            existing = reservationRepository.findById(form.getId()).orElseThrow();
+            existing = reservationManagerService.findReservationById(form.getId()).orElseThrow();
 
             // Update fields directly on the existing managed entity (or recreate if type changed)
             if (existing instanceof CabinReservation cabin) {

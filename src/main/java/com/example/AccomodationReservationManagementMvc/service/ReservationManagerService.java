@@ -7,6 +7,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ReservationManagerService {
@@ -21,6 +23,26 @@ public class ReservationManagerService {
     }
 
     // --- ACCOUNT CRUD ---
+    public List<Account> findAllAccount() {
+        return accountRepo.findAll();
+    }
+
+    public Optional<Account> findAccountById(int id) {
+        return Optional.of(accountRepo.findById(id)
+                .orElseThrow(() -> {
+                    IllegalArgumentException ex = new IllegalArgumentException(
+                            "Invalid art ID: " + id
+                    );
+                    logger.error(ex.getMessage(), ex);
+                    return ex;
+                }));
+    }
+
+    public Boolean accountExists(Account account) {
+        return account.getId() != null
+                && accountRepo.existsById(account.getId());
+    }
+
     public Account addAccount(Account account) {
 
         if (account.getId() != null && accountRepo.existsById(account.getId())) {
@@ -120,6 +142,16 @@ public class ReservationManagerService {
     }
 
     // --- RESERVATION CRUD ---
+    public Optional<Reservation> findReservationById(int id) {
+        return Optional.of(reservationRepo.findById(id)
+                .orElseThrow(() -> {
+                    IllegalArgumentException ex = new IllegalArgumentException(
+                            "Invalid art ID: " + id
+                    );
+                    logger.error(ex.getMessage(), ex);
+                    return ex;
+                }));
+    }
 
     public Reservation addDraftReservation(int id, Reservation reservation) {
         if (reservation.getId() != null && reservationRepo.existsById(reservation.getId())) {
